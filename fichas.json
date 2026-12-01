@@ -1,0 +1,609 @@
+{
+  "$comentario": "Especificação das fichas do inventário rodoviário – Resolução DNIT 8/2023, Anexos II a V. Fonte: 'Estudo e explicação.md' e 'Campos das fichas.md'. status das fórmulas: 'norma' = escrito na planilha; 'deduzido' = geometria ou leitura direta; 'confirmar' = hipótese sem base na planilha.",
+  "versao": "0.1.0",
+  "data": "2026-12-01",
+
+  "convencoes": {
+    "formulas": "Expressões aritméticas sobre os 'id' dos campos da própria ficha. Funções: PI, min(), max(), se(condição, a, b), atributo(lista, valor, chave), soma(subtabela, expressão). Campo vazio vale 0 em fórmula.",
+    "a_definir": "Campo com 'aceita_a_definir': true aceita o valor 'AD' (A definir) só quando a condição é de implantação.",
+    "unidades": "Fichas em m, m², m³, ha. Anexo II em km. O app converte km → m (× 1000) antes de comparar áreas.",
+    "km": "Número com 1 casa decimal, quilometragem SNV na versão do cabeçalho. Estaca é proibida (art. 20, §§2º e 3º).",
+    "extensao_linear": "Em ficha linear, a extensão (m) vem preenchida com a distância medida pelo GPS entre 'iniciar' e 'encerrar' e pode ser editada. Não usar (km_final − km_inicial) × 1000 como valor final: com 1 casa decimal o km só tem precisão de 100 m."
+  },
+
+  "listas": {
+    "tipo_pista": [
+      {"valor": "PS", "rotulo": "Pista simples"},
+      {"valor": "PDC", "rotulo": "Pista dupla crescente"},
+      {"valor": "PDD", "rotulo": "Pista dupla decrescente"},
+      {"valor": "ME", "rotulo": "Marginal esquerda"},
+      {"valor": "MD", "rotulo": "Marginal direita"}
+    ],
+    "revestimento": [
+      {"valor": "CA", "rotulo": "Concreto asfáltico"},
+      {"valor": "CP", "rotulo": "Cimento Portland"},
+      {"valor": "TS", "rotulo": "Tratamento superficial"},
+      {"valor": "NP", "rotulo": "Não pavimentado"}
+    ],
+    "lado": [
+      {"valor": "E", "rotulo": "Esquerdo"},
+      {"valor": "D", "rotulo": "Direito"}
+    ],
+    "lado_faixa_adicional": [
+      {"valor": "E", "rotulo": "Esquerdo", "n_faixas": 1},
+      {"valor": "D", "rotulo": "Direito", "n_faixas": 1},
+      {"valor": "A", "rotulo": "Ambos os lados", "n_faixas": 2}
+    ],
+    "local_aplicacao": [
+      {"valor": "NA", "rotulo": "Não se aplica", "n_lados": 0},
+      {"valor": "D", "rotulo": "Direito", "n_lados": 1},
+      {"valor": "E", "rotulo": "Esquerdo", "n_lados": 1},
+      {"valor": "A", "rotulo": "Ambos os lados", "n_lados": 2}
+    ],
+    "condicao_padrao": [
+      {"valor": "SAT", "rotulo": "Satisfatória"},
+      {"valor": "DR", "rotulo": "Demolir e recompor"},
+      {"valor": "REC", "rotulo": "Recompor"},
+      {"valor": "IMP", "rotulo": "Indicação de necessidade de implantação", "implantacao": true}
+    ],
+    "condicao_existencia": [
+      {"valor": "EX", "rotulo": "Existente"},
+      {"valor": "IMP", "rotulo": "Indicação de necessidade de implantação", "implantacao": true}
+    ],
+    "condicao_oae": [
+      {"valor": "SAT", "rotulo": "Satisfatória", "ajuda": "50% ou mais do elemento em bom estado"},
+      {"valor": "REC", "rotulo": "Recompor", "ajuda": "Até 50% do elemento em bom estado"},
+      {"valor": "IMP", "rotulo": "Indicação de necessidade de implantação", "implantacao": true}
+    ],
+    "condicao_defensa": [
+      {"valor": "RR", "rotulo": "Remover e recompor", "ajuda": "Defensa sem condição de uso"},
+      {"valor": "REC", "rotulo": "Recompor", "ajuda": "Existente danificada ou já removida"},
+      {"valor": "SAT", "rotulo": "Satisfatória"}
+    ],
+    "condicao_placa": [
+      {"valor": "PS_SS", "rotulo": "Placa satisfatória e suporte satisfatório"},
+      {"valor": "PS_RS", "rotulo": "Placa satisfatória e recompor suporte"},
+      {"valor": "RP_SS", "rotulo": "Recompor placa e suporte satisfatório"},
+      {"valor": "RP_RS", "rotulo": "Recompor placa e recompor suporte"},
+      {"valor": "IMP", "rotulo": "Indicação de necessidade de implantação", "implantacao": true}
+    ],
+    "tipo_ipr736": {
+      "$comentario": "Tipos do Álbum de Projetos-Tipo de Dispositivos de Drenagem (IPR 736, 5ª ed., 2018). A lista não está na planilha e precisa ser carregada do álbum.",
+      "fonte_externa": "IPR 736",
+      "itens": []
+    },
+    "situacao_valeta": {
+      "$comentario": "PROPOSTA: não existe na planilha. Serve para separar valeta de corte e de aterro no resumo.",
+      "proposta": true,
+      "itens": [
+        {"valor": "CORTE", "rotulo": "Valeta de proteção de corte"},
+        {"valor": "ATERRO", "rotulo": "Valeta de proteção de aterro"}
+      ]
+    },
+    "posicao_oac": [
+      {"valor": "T", "rotulo": "Transversal"},
+      {"valor": "L", "rotulo": "Longitudinal"}
+    ],
+    "forma_oac": {
+      "$comentario": "PROPOSTA: a ficha só pede 'dimensão' (diâmetro do tubular/metálico ou lado do celular). Sem a forma, o volume não pode ser calculado.",
+      "proposta": true,
+      "itens": [
+        {"valor": "TUB", "rotulo": "Tubular (diâmetro)"},
+        {"valor": "MET", "rotulo": "Metálico (diâmetro)"},
+        {"valor": "CEL", "rotulo": "Celular (lado)"}
+      ]
+    },
+    "dispositivo_oae": [
+      {"valor": "GCC", "rotulo": "Guarda-corpo de concreto", "fator_caiacao_m2_m": 1.35},
+      {"valor": "GCM", "rotulo": "Guarda-corpo metálico", "fator_caiacao_m2_m": 0},
+      {"valor": "BNJ", "rotulo": "Barreira New Jersey", "fator_caiacao_m2_m": 1.80},
+      {"valor": "AD", "rotulo": "A definir", "fator_caiacao_m2_m": 0}
+    ],
+    "posicao_oae": [
+      {"valor": "INT", "rotulo": "Interno"},
+      {"valor": "EXT", "rotulo": "Externo"}
+    ],
+    "tipo_cerca": [
+      {"valor": "CMM", "rotulo": "Mourão de madeira"},
+      {"valor": "CMCT", "rotulo": "Mourão de concreto triangular"},
+      {"valor": "CMCQ", "rotulo": "Mourão de concreto quadrado"},
+      {"valor": "AD", "rotulo": "A definir"}
+    ],
+    "tipo_rocada": [
+      {"valor": "MEC", "rotulo": "Mecanizada"},
+      {"valor": "COS", "rotulo": "Roçadeira costal"}
+    ],
+    "elemento_defensa": [
+      {"valor": "DEF", "rotulo": "Defensa"},
+      {"valor": "ANC", "rotulo": "Ancoragem"}
+    ],
+    "tipo_defensa": [
+      {"valor": "DMD", "rotulo": "Maleável dupla"},
+      {"valor": "DMS", "rotulo": "Maleável simples"},
+      {"valor": "DSD", "rotulo": "Semimaleável dupla"},
+      {"valor": "DSS", "rotulo": "Semimaleável simples"}
+    ],
+    "tipo_placa": [
+      {"valor": "REG", "rotulo": "Regulamentação"},
+      {"valor": "ADV", "rotulo": "Advertência"},
+      {"valor": "IND", "rotulo": "Indicação"},
+      {"valor": "AD", "rotulo": "A definir"}
+    ],
+    "forma_placa": [
+      {"valor": "CIR", "rotulo": "Circular"},
+      {"valor": "RET", "rotulo": "Retangular"},
+      {"valor": "LOS", "rotulo": "Losangular"}
+    ],
+    "tipo_suporte": [
+      {"valor": "MD", "rotulo": "Madeira"},
+      {"valor": "MT", "rotulo": "Metálico"},
+      {"valor": "PL", "rotulo": "Polimérico"},
+      {"valor": "AD", "rotulo": "A definir"}
+    ],
+    "posicao_via": [
+      {"valor": "EIXO", "rotulo": "Eixo"},
+      {"valor": "BD", "rotulo": "Bordo direito"},
+      {"valor": "BE", "rotulo": "Bordo esquerdo"},
+      {"valor": "AD", "rotulo": "A definir"}
+    ],
+    "tipo_linha": [
+      {"valor": "SC", "rotulo": "Simples contínua", "continuas": 1, "seccionadas": 0},
+      {"valor": "SS", "rotulo": "Simples seccionada", "continuas": 0, "seccionadas": 1},
+      {"valor": "DC", "rotulo": "Dupla contínua", "continuas": 2, "seccionadas": 0},
+      {"valor": "CS", "rotulo": "Contínua/seccionada", "continuas": 1, "seccionadas": 1},
+      {"valor": "DS", "rotulo": "Dupla seccionada", "continuas": 0, "seccionadas": 2}
+    ],
+    "tipo_inscricao": [
+      {"valor": "SETA", "rotulo": "Setas"},
+      {"valor": "ZEB", "rotulo": "Zebrados"}
+    ],
+    "elemento_tacha": [
+      {"valor": "TACHA", "rotulo": "Tacha"},
+      {"valor": "TACHAO", "rotulo": "Tachão"},
+      {"valor": "AD", "rotulo": "A definir"}
+    ],
+    "material_tacha": [
+      {"valor": "PI", "rotulo": "Plástico injetado"},
+      {"valor": "RS", "rotulo": "Resina sintética"},
+      {"valor": "MET", "rotulo": "Metálica"},
+      {"valor": "AD", "rotulo": "A definir"}
+    ],
+    "direcao_tacha": [
+      {"valor": "M", "rotulo": "Monodirecional"},
+      {"valor": "B", "rotulo": "Bidirecional"},
+      {"valor": "AD", "rotulo": "A definir"}
+    ],
+    "tipo_tacha": [
+      {"valor": "I", "rotulo": "Tipo I"},
+      {"valor": "II", "rotulo": "Tipo II"},
+      {"valor": "III", "rotulo": "Tipo III"},
+      {"valor": "IV", "rotulo": "Tipo IV"},
+      {"valor": "AD", "rotulo": "A definir"}
+    ],
+    "solucao_funcional": [
+      {"valor": "I", "rotulo": "Microrrevestimento em 2 camadas (e = 1,5 cm)", "uso": "Rejuvenescimento"},
+      {"valor": "II", "rotulo": "Reperfilagem com CBUQ massa fina (e = 2,0 cm)", "uso": "Irregularidade elevada"},
+      {"valor": "III", "rotulo": "Fresagem com recomposição de CBUQ na espessura existente", "uso": "Trincas FC-2/FC-3, instabilidade de massa, irregularidade elevada ou trilha de roda", "trilha_de_roda": true},
+      {"valor": "IV", "rotulo": "TSD sem polímero", "uso": "VMD comercial até 2.000"},
+      {"valor": "V", "rotulo": "TSD com polímero", "uso": "VMD comercial acima de 2.000, a critério do DNIT"}
+    ]
+  },
+
+  "cabecalho": {
+    "$comentario": "Uma vez por inventário. Impresso no Anexo II e no resumo (folha 16 do Anexo III).",
+    "campos": [
+      {"id": "sre_uf", "rotulo": "Superintendência Regional (UF)", "tipo": "texto", "obrigatorio": true},
+      {"id": "rodovia", "rotulo": "Rodovia", "tipo": "texto", "mascara": "BR-000/UF", "obrigatorio": true},
+      {"id": "trecho", "rotulo": "Trecho", "tipo": "texto", "ajuda": "Local de início – local de fim", "obrigatorio": true},
+      {"id": "subtrecho", "rotulo": "Subtrecho", "tipo": "texto", "ajuda": "Local de início – local de fim"},
+      {"id": "snv_versao", "rotulo": "Versão do SNV", "tipo": "texto", "obrigatorio": true},
+      {"id": "snv_codigos", "rotulo": "Códigos SNV", "tipo": "lista_texto", "obrigatorio": true},
+      {"id": "km_inicial", "rotulo": "Segmento – km inicial", "tipo": "numero", "casas": 1, "obrigatorio": true},
+      {"id": "km_final", "rotulo": "Segmento – km final", "tipo": "numero", "casas": 1, "obrigatorio": true},
+      {"id": "extensao_km", "rotulo": "Extensão (km)", "tipo": "calculado", "formula": "km_final - km_inicial", "status": "deduzido"},
+      {"id": "data", "rotulo": "Data do inventário", "tipo": "data", "obrigatorio": true},
+      {"id": "unidade_local", "rotulo": "Unidade local", "tipo": "texto", "obrigatorio": true},
+      {"id": "responsavel_nome", "rotulo": "Responsável", "tipo": "texto", "obrigatorio": true},
+      {"id": "responsavel_cargo_funcao", "rotulo": "Cargo e função", "tipo": "texto", "obrigatorio": true},
+      {"id": "edicao_anterior", "rotulo": "Edição anterior", "tipo": "referencia", "ajuda": "Art. 87: na prorrogação o inventário é refeito; só repete o anterior com declaração do fiscal"},
+      {"id": "observacoes", "rotulo": "Observações", "tipo": "texto_longo"}
+    ]
+  },
+
+  "localizacao": {
+    "$comentario": "Bloco comum. Cada ficha diz quais partes usa em 'localizacao'.",
+    "campos": [
+      {"id": "snv", "rotulo": "SNV", "tipo": "texto", "parte": "snv", "regra": "Código de segmento da versão do cabeçalho"},
+      {"id": "tipo_pista", "rotulo": "Tipo de pista", "tipo": "lista", "lista": "tipo_pista", "parte": "tipo_pista"},
+      {"id": "km", "rotulo": "km", "tipo": "numero", "casas": 1, "parte": "pontual"},
+      {"id": "coord", "rotulo": "Coordenada", "tipo": "latlong", "parte": "pontual", "origem": "gps", "obrigatorio": false},
+      {"id": "km_inicial", "rotulo": "km inicial", "tipo": "numero", "casas": 1, "parte": "linear"},
+      {"id": "km_final", "rotulo": "km final", "tipo": "numero", "casas": 1, "parte": "linear"},
+      {"id": "coord_inicial", "rotulo": "Coordenada inicial", "tipo": "latlong", "parte": "linear", "origem": "gps", "obrigatorio": false},
+      {"id": "coord_final", "rotulo": "Coordenada final", "tipo": "latlong", "parte": "linear", "origem": "gps", "obrigatorio": false},
+      {"id": "lado", "rotulo": "Lado", "tipo": "lista", "lista": "lado", "parte": "lado", "ajuda": "No sentido do inventário (km crescente)"},
+      {"id": "observacoes", "rotulo": "Observações", "tipo": "texto_longo", "parte": "sempre"},
+      {"id": "fotos", "rotulo": "Fotos georreferenciadas", "tipo": "fotos", "parte": "sempre", "regra": "Art. 20, §1º, II"}
+    ]
+  },
+
+  "fichas": [
+    {
+      "id": "segmento", "anexo": "II", "folha": "1 de 3", "nome": "Cadastro do segmento", "aba": "ANEXO II - Cadastro Segmentos",
+      "localizacao": {"modo": "linear", "snv": true, "tipo_pista": true, "lado": false},
+      "campos": []
+    },
+    {
+      "id": "pista", "anexo": "II", "folha": "2 de 3", "nome": "Cadastro de pista", "aba": "ANEXO II - Cadastro de Pista",
+      "localizacao": {"modo": "linear", "snv": true, "tipo_pista": true, "lado": false},
+      "campos": [
+        {"id": "revestimento", "rotulo": "Revestimento da pista", "tipo": "lista", "lista": "revestimento", "obrigatorio": true},
+        {"id": "n_faixas", "rotulo": "Nº de faixas", "tipo": "inteiro", "min": 1, "obrigatorio": true, "ajuda": "Sem contar as faixas adicionais"},
+        {"id": "largura", "rotulo": "Largura total da pista (m)", "tipo": "numero", "unidade": "m", "min": 0, "obrigatorio": true, "ajuda": "Sem as faixas adicionais"},
+        {"id": "fa_revestimento", "rotulo": "Revestimento da faixa adicional", "tipo": "lista", "lista": "revestimento", "ajuda": "Vazio se não houver"},
+        {"id": "fa_lado", "rotulo": "Lado da faixa adicional", "tipo": "lista", "lista": "lado_faixa_adicional", "obrigatorio_se": "fa_revestimento"},
+        {"id": "fa_largura", "rotulo": "Largura total da faixa adicional (m)", "tipo": "numero", "unidade": "m", "min": 0, "obrigatorio_se": "fa_revestimento", "ajuda": "Somando os dois lados"}
+      ],
+      "calculados": [
+        {"id": "extensao_km", "rotulo": "Extensão da pista (km)", "unidade": "km", "formula": "km_final - km_inicial", "status": "deduzido"},
+        {"id": "km_faixa", "rotulo": "Km de faixa (pista)", "unidade": "km", "formula": "extensao_km * n_faixas", "status": "confirmar"},
+        {"id": "km_faixa_adicional", "rotulo": "Km de faixa (faixa adicional)", "unidade": "km", "formula": "extensao_km * atributo('lado_faixa_adicional', fa_lado, 'n_faixas')", "status": "confirmar", "nota": "Separado da pista porque o revestimento pode ser outro; o resumo soma por revestimento"},
+        {"id": "area_m2", "rotulo": "Área de pista (m²)", "unidade": "m²", "formula": "extensao_km * 1000 * (largura + fa_largura)", "status": "deduzido", "nota": "Base do limite de 50% do Anexo V"}
+      ]
+    },
+    {
+      "id": "acostamento", "anexo": "II", "folha": "3 de 3", "nome": "Cadastro de acostamento", "aba": "ANEXO II - Cadastro de Acostamento",
+      "localizacao": {"modo": "linear", "snv": true, "tipo_pista": true, "lado": false},
+      "campos": [
+        {"id": "revestimento", "rotulo": "Revestimento do acostamento", "tipo": "lista", "lista": "revestimento", "obrigatorio": true},
+        {"id": "largura_e", "rotulo": "Largura esquerda (m)", "tipo": "numero", "unidade": "m", "min": 0, "ajuda": "Vazio se não houver acostamento"},
+        {"id": "largura_d", "rotulo": "Largura direita (m)", "tipo": "numero", "unidade": "m", "min": 0, "ajuda": "Vazio se não houver acostamento"}
+      ],
+      "validacoes": [
+        {"regra": "largura_e > 0 || largura_d > 0", "mensagem": "Sem acostamento nos dois lados, a linha não é registrada"}
+      ],
+      "calculados": [
+        {"id": "extensao_km", "rotulo": "Extensão de acostamento (km)", "unidade": "km", "formula": "km_final - km_inicial", "status": "deduzido"},
+        {"id": "km_acostamento", "rotulo": "Km de acostamento", "unidade": "km", "formula": "extensao_km * (se(largura_e > 0, 1, 0) + se(largura_d > 0, 1, 0))", "status": "confirmar"},
+        {"id": "area_m2", "rotulo": "Área de acostamento (m²)", "unidade": "m²", "formula": "extensao_km * 1000 * (largura_e + largura_d)", "status": "deduzido", "nota": "Base do limite de 50% do Anexo V"}
+      ]
+    },
+
+    {
+      "id": "meio_fio", "anexo": "III", "folha": "1 de 16", "nome": "Meio-fio", "aba": "ANEXO III - Meio Fio",
+      "localizacao": {"modo": "linear", "snv": true, "tipo_pista": true, "lado": true},
+      "campos": [
+        {"id": "condicao", "rotulo": "Condição", "tipo": "lista", "lista": "condicao_padrao", "obrigatorio": true},
+        {"id": "tipo", "rotulo": "Tipo (IPR 736)", "tipo": "lista", "lista": "tipo_ipr736", "obrigatorio": true, "aceita_a_definir": true},
+        {"id": "extensao", "rotulo": "Extensão (m)", "tipo": "numero", "unidade": "m", "min": 0, "obrigatorio": true, "origem": "gps_editavel"},
+        {"id": "largura", "rotulo": "Largura (m)", "tipo": "numero", "unidade": "m", "min": 0, "ajuda": "Soma das faces visíveis, para caiação"}
+      ],
+      "calculados": [
+        {"id": "caiacao", "rotulo": "Caiação (m²)", "unidade": "m²", "formula": "extensao * largura", "status": "deduzido"},
+        {"id": "capina", "rotulo": "Capina (m²)", "unidade": "m²", "formula": "0.20 * extensao", "status": "norma"}
+      ]
+    },
+    {
+      "id": "sarjeta", "anexo": "III", "folha": "2 de 16", "nome": "Sarjeta", "aba": "ANEXO III - Sarjeta",
+      "localizacao": {"modo": "linear", "snv": true, "tipo_pista": true, "lado": true},
+      "campos": [
+        {"id": "condicao", "rotulo": "Condição", "tipo": "lista", "lista": "condicao_padrao", "obrigatorio": true},
+        {"id": "tipo", "rotulo": "Tipo (IPR 736)", "tipo": "lista", "lista": "tipo_ipr736", "obrigatorio": true, "aceita_a_definir": true},
+        {"id": "extensao", "rotulo": "Extensão (m)", "tipo": "numero", "unidade": "m", "min": 0, "obrigatorio": true, "origem": "gps_editavel"},
+        {"id": "largura", "rotulo": "Largura (m)", "tipo": "numero", "unidade": "m", "min": 0, "ajuda": "Soma das faces visíveis, para caiação"}
+      ],
+      "calculados": [
+        {"id": "caiacao", "rotulo": "Caiação (m²)", "unidade": "m²", "formula": "extensao * largura", "status": "deduzido"},
+        {"id": "capina", "rotulo": "Capina (m²)", "unidade": "m²", "formula": "0.20 * extensao", "status": "norma"}
+      ]
+    },
+    {
+      "id": "valeta", "anexo": "III", "folha": "3 de 16", "nome": "Valeta", "aba": "ANEXO III - Valeta",
+      "localizacao": {"modo": "linear", "snv": true, "tipo_pista": true, "lado": true},
+      "campos": [
+        {"id": "condicao", "rotulo": "Condição", "tipo": "lista", "lista": "condicao_padrao", "obrigatorio": true},
+        {"id": "tipo", "rotulo": "Tipo (IPR 736)", "tipo": "lista", "lista": "tipo_ipr736", "obrigatorio": true, "aceita_a_definir": true},
+        {"id": "situacao", "rotulo": "Corte ou aterro", "tipo": "lista", "lista": "situacao_valeta", "obrigatorio": true, "proposta": true, "nota": "Campo fora da planilha; separa valeta de corte e de aterro no resumo. Não sai na exportação da ficha"},
+        {"id": "extensao", "rotulo": "Extensão (m)", "tipo": "numero", "unidade": "m", "min": 0, "obrigatorio": true, "origem": "gps_editavel"}
+      ],
+      "calculados": []
+    },
+    {
+      "id": "descida_dagua", "anexo": "III", "folha": "4 de 16", "nome": "Descida d'água", "aba": "ANEXO III - Descida d'Água",
+      "localizacao": {"modo": "pontual", "snv": true, "tipo_pista": true, "lado": true},
+      "campos": [
+        {"id": "condicao", "rotulo": "Condição", "tipo": "lista", "lista": "condicao_padrao", "obrigatorio": true},
+        {"id": "tipo", "rotulo": "Tipo (IPR 736)", "tipo": "lista", "lista": "tipo_ipr736", "obrigatorio": true, "aceita_a_definir": true},
+        {"id": "extensao", "rotulo": "Extensão (m)", "tipo": "numero", "unidade": "m", "min": 0, "obrigatorio": true, "origem": "manual"}
+      ],
+      "calculados": []
+    },
+    {
+      "id": "entrada_descida", "anexo": "III", "folha": "5 de 16", "nome": "Entrada para descida d'água", "aba": "ANEXO III - Entrada p/ Descida",
+      "localizacao": {"modo": "pontual", "snv": true, "tipo_pista": true, "lado": true},
+      "campos": [
+        {"id": "condicao", "rotulo": "Condição", "tipo": "lista", "lista": "condicao_padrao", "obrigatorio": true},
+        {"id": "tipo", "rotulo": "Tipo (IPR 736)", "tipo": "lista", "lista": "tipo_ipr736", "obrigatorio": true, "aceita_a_definir": true}
+      ],
+      "calculados": []
+    },
+    {
+      "id": "oac", "anexo": "III", "folha": "6 de 16", "nome": "OAC (bueiro)", "aba": "ANEXO III - OAC",
+      "localizacao": {"modo": "pontual", "snv": true, "tipo_pista": true, "lado": false},
+      "campos": [
+        {"id": "condicao", "rotulo": "Condição", "tipo": "lista", "lista": "condicao_padrao", "obrigatorio": true},
+        {"id": "posicao", "rotulo": "Posição", "tipo": "lista", "lista": "posicao_oac", "obrigatorio": true},
+        {"id": "tipo", "rotulo": "Tipo (IPR 736)", "tipo": "lista", "lista": "tipo_ipr736", "obrigatorio": true, "aceita_a_definir": true},
+        {"id": "forma", "rotulo": "Forma da seção", "tipo": "lista", "lista": "forma_oac", "obrigatorio": true, "proposta": true, "nota": "Pode ser derivada do tipo IPR 736 quando a lista estiver carregada"},
+        {"id": "dimensao", "rotulo": "Dimensão (m)", "tipo": "numero", "unidade": "m", "min": 0, "obrigatorio": true, "ajuda": "Diâmetro do tubular ou metálico; lado do celular"},
+        {"id": "linhas", "rotulo": "Linhas (nº)", "tipo": "inteiro", "min": 1, "obrigatorio": true},
+        {"id": "esconsidade", "rotulo": "Esconsidade (°)", "tipo": "numero", "unidade": "°", "min": 0, "max": 90},
+        {"id": "largura_pista", "rotulo": "Largura da pista (m)", "tipo": "numero", "unidade": "m", "min": 0},
+        {"id": "extensao", "rotulo": "Extensão da OAC (m)", "tipo": "numero", "unidade": "m", "min": 0, "obrigatorio": true},
+        {"id": "finalidade", "rotulo": "Finalidade", "tipo": "texto", "nota": "Na planilha vai nas observações"}
+      ],
+      "calculados": [
+        {"id": "volume", "rotulo": "Volume (m³)", "unidade": "m³", "formula": "se(forma == 'CEL', dimensao * dimensao, PI * dimensao * dimensao / 4) * extensao * linhas", "status": "confirmar", "nota": "Hipótese: volume interno do bueiro. Celular retangular (base × altura) não cabe num só 'lado'"}
+      ]
+    },
+    {
+      "id": "oae", "anexo": "III", "folha": "7 de 16", "nome": "OAE (ponte)", "aba": "ANEXO III - OAE",
+      "localizacao": {"modo": "pontual", "snv": true, "tipo_pista": true, "lado": false},
+      "campos": [
+        {"id": "numero", "rotulo": "Nº da OAE", "tipo": "texto", "obrigatorio": true},
+        {"id": "nome", "rotulo": "Nome da OAE", "tipo": "texto", "obrigatorio": true},
+        {"id": "extensao_total", "rotulo": "Extensão total da ponte (m)", "tipo": "numero", "unidade": "m", "min": 0, "obrigatorio": true},
+        {"id": "foto", "rotulo": "Foto da OAE", "tipo": "fotos", "obrigatorio": true},
+        {
+          "id": "dispositivos", "rotulo": "Dispositivos de segurança lateral", "tipo": "subtabela", "min_linhas": 1,
+          "campos": [
+            {"id": "condicao", "rotulo": "Condição", "tipo": "lista", "lista": "condicao_oae", "obrigatorio": true},
+            {"id": "tipo", "rotulo": "Tipo", "tipo": "lista", "lista": "dispositivo_oae", "obrigatorio": true, "aceita_a_definir": true},
+            {"id": "posicao", "rotulo": "Posição", "tipo": "lista", "lista": "posicao_oae", "obrigatorio": true},
+            {"id": "lado", "rotulo": "Lado", "tipo": "lista", "lista": "lado", "obrigatorio": true},
+            {"id": "extensao", "rotulo": "Extensão (m)", "tipo": "numero", "unidade": "m", "padrao": "extensao_total", "ajuda": "Igual à extensão total da OAE"}
+          ],
+          "calculados": [
+            {"id": "caiacao", "rotulo": "Caiação (m²)", "unidade": "m²", "formula": "extensao * atributo('dispositivo_oae', tipo, 'fator_caiacao_m2_m')", "status": "norma", "nota": "GCC 1,35 m²/m e BNJ 1,80 m²/m; GCM não tem fator"}
+          ]
+        }
+      ],
+      "calculados": [
+        {"id": "caiacao_total", "rotulo": "Caiação total (m²)", "unidade": "m²", "formula": "soma(dispositivos, caiacao)", "status": "deduzido"}
+      ]
+    },
+    {
+      "id": "cerca", "anexo": "III", "folha": "8 de 16", "nome": "Cerca", "aba": "ANEXO III - Cerca",
+      "localizacao": {"modo": "linear", "snv": true, "tipo_pista": true, "lado": true},
+      "campos": [
+        {"id": "condicao", "rotulo": "Condição", "tipo": "lista", "lista": "condicao_existencia", "obrigatorio": true},
+        {"id": "tipo", "rotulo": "Tipo", "tipo": "lista", "lista": "tipo_cerca", "obrigatorio": true, "aceita_a_definir": true},
+        {"id": "extensao", "rotulo": "Extensão (m)", "tipo": "numero", "unidade": "m", "min": 0, "obrigatorio": true, "origem": "gps_editavel"}
+      ],
+      "calculados": []
+    },
+    {
+      "id": "rocada", "anexo": "III", "folha": "9 de 16", "nome": "Roçada", "aba": "ANEXO III - Roçada",
+      "localizacao": {"modo": "linear", "snv": true, "tipo_pista": true, "lado": true},
+      "campos": [
+        {"id": "tipo", "rotulo": "Tipo", "tipo": "lista", "lista": "tipo_rocada", "obrigatorio": true},
+        {"id": "largura", "rotulo": "Largura (m)", "tipo": "numero", "unidade": "m", "min": 0, "obrigatorio": true},
+        {"id": "extensao", "rotulo": "Extensão (m)", "tipo": "numero", "unidade": "m", "min": 0, "obrigatorio": true, "origem": "gps_editavel"}
+      ],
+      "calculados": [
+        {"id": "area_ha", "rotulo": "Área (ha)", "unidade": "ha", "formula": "largura * extensao / 10000", "status": "deduzido"}
+      ]
+    },
+    {
+      "id": "capina", "anexo": "III", "folha": "10 de 16", "nome": "Capina", "aba": "ANEXO III - Capina",
+      "localizacao": {"modo": "linear", "snv": false, "tipo_pista": false, "lado": true},
+      "campos": [
+        {"id": "extensao", "rotulo": "Extensão (m)", "tipo": "numero", "unidade": "m", "min": 0, "obrigatorio": true, "origem": "gps_editavel"},
+        {"id": "largura", "rotulo": "Largura (m)", "tipo": "numero", "unidade": "m", "min": 0, "obrigatorio": true}
+      ],
+      "calculados": [
+        {"id": "area", "rotulo": "Área (m²)", "unidade": "m²", "formula": "extensao * largura", "status": "deduzido"}
+      ]
+    },
+    {
+      "id": "area_gramada", "anexo": "III", "folha": "10 de 16", "nome": "Área gramada", "aba": "ANEXO III - Área Gramada",
+      "nota": "A planilha numera Capina e Área gramada como '10 de 16'",
+      "localizacao": {"modo": "linear", "snv": true, "tipo_pista": true, "lado": true},
+      "campos": [
+        {"id": "largura", "rotulo": "Largura (m)", "tipo": "numero", "unidade": "m", "min": 0, "obrigatorio": true},
+        {"id": "extensao", "rotulo": "Extensão (m)", "tipo": "numero", "unidade": "m", "min": 0, "obrigatorio": true, "origem": "gps_editavel"}
+      ],
+      "calculados": [
+        {"id": "area", "rotulo": "Área (m²)", "unidade": "m²", "formula": "largura * extensao", "status": "deduzido"}
+      ]
+    },
+    {
+      "id": "defensa", "anexo": "III", "folha": "11 de 16", "nome": "Defensa e ancoragem", "aba": "ANEXO III - Defensa",
+      "localizacao": {"modo": "linear", "snv": true, "tipo_pista": true, "lado": true},
+      "campos": [
+        {"id": "condicao", "rotulo": "Condição", "tipo": "lista", "lista": "condicao_defensa", "obrigatorio": true, "nota": "Ficha sem opção de implantação"},
+        {"id": "elemento", "rotulo": "Elemento", "tipo": "lista", "lista": "elemento_defensa", "obrigatorio": true},
+        {"id": "tipo", "rotulo": "Tipo", "tipo": "lista", "lista": "tipo_defensa", "obrigatorio": true},
+        {"id": "extensao", "rotulo": "Extensão (m)", "tipo": "numero", "unidade": "m", "min": 0, "obrigatorio": true, "origem": "gps_editavel"}
+      ],
+      "calculados": []
+    },
+    {
+      "id": "sinalizacao_vertical", "anexo": "III", "folha": "12 de 16", "nome": "Sinalização vertical", "aba": "ANEXO III - Sinalização Vertical",
+      "localizacao": {"modo": "pontual", "snv": true, "tipo_pista": true, "lado": true},
+      "campos": [
+        {"id": "condicao", "rotulo": "Condição", "tipo": "lista", "lista": "condicao_placa", "obrigatorio": true},
+        {"id": "tipo_placa", "rotulo": "Tipo de placa", "tipo": "lista", "lista": "tipo_placa", "obrigatorio": true, "aceita_a_definir": true},
+        {"id": "forma", "rotulo": "Forma", "tipo": "lista", "lista": "forma_placa", "obrigatorio": true},
+        {"id": "diametro", "rotulo": "Diâmetro (m)", "tipo": "numero", "unidade": "m", "min": 0, "visivel_se": "forma == 'CIR'", "obrigatorio_se": "forma == 'CIR'"},
+        {"id": "largura", "rotulo": "Largura (m)", "tipo": "numero", "unidade": "m", "min": 0, "visivel_se": "forma != 'CIR'", "obrigatorio_se": "forma != 'CIR'"},
+        {"id": "altura", "rotulo": "Altura (m)", "tipo": "numero", "unidade": "m", "min": 0, "visivel_se": "forma != 'CIR'", "obrigatorio_se": "forma != 'CIR'"},
+        {"id": "suporte_tipo", "rotulo": "Suporte – tipo", "tipo": "lista", "lista": "tipo_suporte", "obrigatorio": true, "aceita_a_definir": true},
+        {"id": "suporte_qtd", "rotulo": "Suporte – quantidade", "tipo": "inteiro", "min": 1, "obrigatorio": true}
+      ],
+      "calculados": [
+        {"id": "area_placa", "rotulo": "Área da placa (m²)", "unidade": "m²", "formula": "se(forma == 'CIR', PI * diametro * diametro / 4, largura * altura)", "status": "deduzido", "nota": "Losango: largura × altura do quadrado da placa, como a ficha pede"},
+        {"id": "capina", "rotulo": "Capina (m²)", "unidade": "m²", "formula": "PI * 3 * 3", "status": "norma", "nota": "Círculo de 3 m de raio por placa (≈ 28,27 m²)"}
+      ]
+    },
+    {
+      "id": "marcas_longitudinais", "anexo": "III", "folha": "13 de 16", "nome": "Marcas longitudinais", "aba": "ANEXO III - Marcas Longitudinais",
+      "localizacao": {"modo": "linear", "snv": true, "tipo_pista": true, "lado": false},
+      "campos": [
+        {"id": "posicao", "rotulo": "Posição", "tipo": "lista", "lista": "posicao_via", "obrigatorio": true},
+        {"id": "tipo_linha", "rotulo": "Tipo de linha", "tipo": "lista", "lista": "tipo_linha", "obrigatorio": true},
+        {"id": "largura", "rotulo": "Largura da linha (m)", "tipo": "numero", "unidade": "m", "min": 0, "obrigatorio": true, "ajuda": "MBST/CONTRAN vol. IV"},
+        {"id": "cadencia_t", "rotulo": "Cadência – traço t (m)", "tipo": "numero", "unidade": "m", "min": 0, "obrigatorio_se": "atributo('tipo_linha', tipo_linha, 'seccionadas') > 0"},
+        {"id": "cadencia_e", "rotulo": "Cadência – espaço e (m)", "tipo": "numero", "unidade": "m", "min": 0, "obrigatorio_se": "atributo('tipo_linha', tipo_linha, 'seccionadas') > 0"},
+        {"id": "extensao", "rotulo": "Extensão (m)", "tipo": "numero", "unidade": "m", "min": 0, "obrigatorio": true, "origem": "gps_editavel"}
+      ],
+      "calculados": [
+        {"id": "area", "rotulo": "Área (m²)", "unidade": "m²", "formula": "largura * extensao * (atributo('tipo_linha', tipo_linha, 'continuas') + atributo('tipo_linha', tipo_linha, 'seccionadas') * se(cadencia_t + cadencia_e > 0, cadencia_t / (cadencia_t + cadencia_e), 0))", "status": "confirmar"}
+      ]
+    },
+    {
+      "id": "inscricoes", "anexo": "III", "folha": "14 de 16", "nome": "Inscrições no pavimento", "aba": "ANEXO III - Inscrições no Pavimento",
+      "localizacao": {"modo": "pontual", "snv": true, "tipo_pista": true, "lado": false},
+      "campos": [
+        {"id": "tipo", "rotulo": "Tipo", "tipo": "lista", "lista": "tipo_inscricao", "obrigatorio": true},
+        {"id": "area", "rotulo": "Área da inscrição (m²)", "tipo": "numero", "unidade": "m²", "min": 0, "obrigatorio": true, "ajuda": "Medida em campo"}
+      ],
+      "calculados": []
+    },
+    {
+      "id": "tacha", "anexo": "III", "folha": "15 de 16", "nome": "Tacha / tachão", "aba": "ANEXO III - Tacha-Tachão",
+      "localizacao": {"modo": "linear", "snv": true, "tipo_pista": true, "lado": false},
+      "campos": [
+        {"id": "condicao", "rotulo": "Condição", "tipo": "lista", "lista": "condicao_existencia", "obrigatorio": true},
+        {"id": "posicao", "rotulo": "Posição", "tipo": "lista", "lista": "posicao_via", "obrigatorio": true, "aceita_a_definir": true},
+        {"id": "elemento", "rotulo": "Elemento", "tipo": "lista", "lista": "elemento_tacha", "obrigatorio": true, "aceita_a_definir": true},
+        {"id": "material", "rotulo": "Material", "tipo": "lista", "lista": "material_tacha", "obrigatorio": true, "aceita_a_definir": true},
+        {"id": "direcao", "rotulo": "Direção", "tipo": "lista", "lista": "direcao_tacha", "obrigatorio": true, "aceita_a_definir": true},
+        {"id": "tipo", "rotulo": "Tipo", "tipo": "lista", "lista": "tipo_tacha", "obrigatorio": true, "aceita_a_definir": true},
+        {"id": "cadencia", "rotulo": "Cadência (un/m)", "tipo": "numero", "unidade": "un/m", "min": 0, "obrigatorio": true, "ajuda": "BR-Legal"},
+        {"id": "extensao", "rotulo": "Extensão (m)", "tipo": "numero", "unidade": "m", "min": 0, "obrigatorio": true, "origem": "gps_editavel"}
+      ],
+      "calculados": [
+        {"id": "quantidade", "rotulo": "Quantidade (un)", "unidade": "un", "formula": "extensao * cadencia", "status": "norma", "arredondar": "cima"}
+      ]
+    },
+
+    {
+      "id": "dsm", "anexo": "IV", "folha": "1 de 1", "nome": "Ocorrência DSM", "aba": "ANEXO IV - Solução DSM",
+      "localizacao": {"modo": "linear", "snv": true, "tipo_pista": true, "lado": false},
+      "campos": [
+        {"id": "local_pista", "rotulo": "Local – Pista", "tipo": "lista", "lista": "local_aplicacao", "obrigatorio": true},
+        {"id": "local_acostamento", "rotulo": "Local – Acostamento", "tipo": "lista", "lista": "local_aplicacao", "obrigatorio": true},
+        {"id": "local_3a_faixa", "rotulo": "Local – 3ª faixa", "tipo": "lista", "lista": "local_aplicacao", "obrigatorio": true},
+        {"id": "descricao", "rotulo": "Descrição da ocorrência", "tipo": "texto_longo", "obrigatorio": true, "ajuda": "Para quantificar os serviços no escritório"},
+        {"id": "largura", "rotulo": "Largura (m)", "tipo": "numero", "unidade": "m", "min": 0, "obrigatorio": true},
+        {"id": "comprimento", "rotulo": "Comprimento (m)", "tipo": "numero", "unidade": "m", "min": 0, "obrigatorio": true},
+        {"id": "foto", "rotulo": "Foto", "tipo": "fotos", "obrigatorio": true},
+        {"id": "croqui", "rotulo": "Croqui / corte / planta", "tipo": "arquivos", "obrigatorio": true, "proposta": true, "nota": "Art. 40; não é coluna da planilha"}
+      ],
+      "validacoes": [
+        {"regra": "local_pista != 'NA' || local_acostamento != 'NA' || local_3a_faixa != 'NA'", "mensagem": "Indique onde a ocorrência se aplica"}
+      ],
+      "calculados": [
+        {"id": "area", "rotulo": "Área (m²)", "unidade": "m²", "formula": "largura * comprimento", "status": "norma"}
+      ]
+    },
+    {
+      "id": "intervencao_funcional", "anexo": "V", "folha": "2 de 2", "nome": "Linear de soluções – intervenção funcional", "aba": "ANEXO V - Intervenção Func. (2)",
+      "localizacao": {"modo": "linear", "snv": true, "tipo_pista": true, "lado": false},
+      "campos": [
+        {"id": "local_pista", "rotulo": "Local – Pista", "tipo": "lista", "lista": "local_aplicacao", "obrigatorio": true},
+        {"id": "local_acostamento", "rotulo": "Local – Acostamento", "tipo": "lista", "lista": "local_aplicacao", "obrigatorio": true},
+        {"id": "local_3a_faixa", "rotulo": "Local – 3ª faixa", "tipo": "lista", "lista": "local_aplicacao", "obrigatorio": true},
+        {"id": "solucao", "rotulo": "Tipo da solução", "tipo": "lista", "lista": "solucao_funcional", "obrigatorio": true},
+        {"id": "largura", "rotulo": "Largura total da intervenção (m)", "tipo": "numero", "unidade": "m", "min": 0, "obrigatorio": true},
+        {"id": "extensao", "rotulo": "Extensão (m)", "tipo": "numero", "unidade": "m", "min": 0, "obrigatorio": true, "origem": "gps_editavel"},
+        {"id": "justificativa", "rotulo": "Justificativa técnica", "tipo": "texto_longo", "obrigatorio": true, "proposta": true, "nota": "Exigida pela regra do Anexo V; não é coluna da planilha"},
+        {"id": "foto", "rotulo": "Foto", "tipo": "fotos", "obrigatorio": true}
+      ],
+      "validacoes": [
+        {"regra": "local_pista != 'NA' || local_acostamento != 'NA' || local_3a_faixa != 'NA'", "mensagem": "Indique onde a solução se aplica"},
+        {"regra": "!(inventario.pato_tem_grupo_ii && motivo_trilha_de_roda)", "mensagem": "Com Grupo II no PATO, a trilha de roda já está coberta e não entra aqui", "nivel": "aviso", "nota": "Requer marcar no inventário se o PATO tem Grupo II e, na solução III, se o motivo é trilha de roda"}
+      ],
+      "calculados": [
+        {"id": "area", "rotulo": "Área (m²)", "unidade": "m²", "formula": "largura * extensao", "status": "norma"}
+      ]
+    }
+  ],
+
+  "validacoes_inventario": [
+    {"id": "km_dentro_segmento", "regra": "Todo km das fichas fica entre cabecalho.km_inicial e cabecalho.km_final", "nivel": "erro"},
+    {"id": "km_ordem", "regra": "Em ficha linear, km_final >= km_inicial (sentido do inventário)", "nivel": "erro"},
+    {"id": "a_definir_so_implantacao", "regra": "Valor 'AD' só é aceito se a condição da ficha tem implantacao = true", "nivel": "erro"},
+    {"id": "limite_anexo_v", "regra": "soma(intervencao_funcional.area) <= 0.5 * (soma(pista.area_m2) + soma(acostamento.area_m2))", "nivel": "aviso", "mensagem": "Acima de 50% da área de pista + acostamento, a CGMRR analisa antes da aprovação do PATO"},
+    {"id": "coord_sem_gps", "regra": "Registro sem coordenada é aceito, mas marcado para revisão", "nivel": "aviso"},
+    {"id": "foto_ausente", "regra": "Elemento sem foto é aceito, mas marcado (art. 20, §1º, II)", "nivel": "aviso"},
+    {"id": "revisao_prorrogacao", "regra": "Na edição que parte de outra, todo registro copiado precisa ser marcado como revisto antes da exportação, salvo declaração do fiscal de que nada mudou (art. 87, §1º)", "nivel": "erro"}
+  ],
+
+  "resumo": {
+    "$comentario": "Folha 16 de 16 do Anexo III. Só soma as fichas. 'filtro' é expressão sobre os campos da ficha de origem.",
+    "aba": "ANEXO III - Resumo Inventário",
+    "grupos": [
+      {
+        "nome": "Plataforma e faixa de domínio",
+        "itens": [
+          {"id": "km_faixa_CP", "rotulo": "Pista – km de faixa CP", "unidade": "km", "fontes": [{"ficha": "pista", "campo": "km_faixa", "filtro": "revestimento == 'CP'"}, {"ficha": "pista", "campo": "km_faixa_adicional", "filtro": "fa_revestimento == 'CP'"}]},
+          {"id": "km_faixa_CA", "rotulo": "Pista – km de faixa CA", "unidade": "km", "fontes": [{"ficha": "pista", "campo": "km_faixa", "filtro": "revestimento == 'CA'"}, {"ficha": "pista", "campo": "km_faixa_adicional", "filtro": "fa_revestimento == 'CA'"}]},
+          {"id": "km_faixa_TS", "rotulo": "Pista – km de faixa TS", "unidade": "km", "fontes": [{"ficha": "pista", "campo": "km_faixa", "filtro": "revestimento == 'TS'"}, {"ficha": "pista", "campo": "km_faixa_adicional", "filtro": "fa_revestimento == 'TS'"}]},
+          {"id": "km_faixa_NP", "rotulo": "Pista – km de faixa NP", "unidade": "km", "fontes": [{"ficha": "pista", "campo": "km_faixa", "filtro": "revestimento == 'NP'"}, {"ficha": "pista", "campo": "km_faixa_adicional", "filtro": "fa_revestimento == 'NP'"}]},
+          {"id": "km_acost_CP", "rotulo": "Acostamento – km CP", "unidade": "km", "fontes": [{"ficha": "acostamento", "campo": "km_acostamento", "filtro": "revestimento == 'CP'"}]},
+          {"id": "km_acost_CA", "rotulo": "Acostamento – km CA", "unidade": "km", "fontes": [{"ficha": "acostamento", "campo": "km_acostamento", "filtro": "revestimento == 'CA'"}]},
+          {"id": "km_acost_TS", "rotulo": "Acostamento – km TS", "unidade": "km", "fontes": [{"ficha": "acostamento", "campo": "km_acostamento", "filtro": "revestimento == 'TS'"}]},
+          {"id": "km_acost_NP", "rotulo": "Acostamento – km NP", "unidade": "km", "fontes": [{"ficha": "acostamento", "campo": "km_acostamento", "filtro": "revestimento == 'NP'"}]},
+          {"id": "cerca", "rotulo": "Cerca", "unidade": "km", "fontes": [{"ficha": "cerca", "campo": "extensao", "fator": 0.001}]},
+          {"id": "rocada_costal", "rotulo": "Roçada costal", "unidade": "ha", "fontes": [{"ficha": "rocada", "campo": "area_ha", "filtro": "tipo == 'COS'"}]},
+          {"id": "rocada_mecanizada", "rotulo": "Roçada mecanizada", "unidade": "ha", "fontes": [{"ficha": "rocada", "campo": "area_ha", "filtro": "tipo == 'MEC'"}]},
+          {"id": "capina", "rotulo": "Capina", "unidade": "m²", "status": "confirmar", "nota": "Não está claro se o total soma a capina de meio-fio, sarjeta e placas à ficha 10",
+            "fontes": [{"ficha": "capina", "campo": "area"}, {"ficha": "meio_fio", "campo": "capina"}, {"ficha": "sarjeta", "campo": "capina"}, {"ficha": "sinalizacao_vertical", "campo": "capina"}]},
+          {"id": "area_gramada", "rotulo": "Área gramada", "unidade": "m²", "fontes": [{"ficha": "area_gramada", "campo": "area"}]}
+        ]
+      },
+      {
+        "nome": "Drenagem e obras de arte",
+        "nota": "A planilha divide os dispositivos em C e NR sem definir as siglas. Até confirmar, os totais saem sem essa divisão.",
+        "itens": [
+          {"id": "meio_fio", "rotulo": "Meio-fio", "unidade": "m", "fontes": [{"ficha": "meio_fio", "campo": "extensao"}], "pendente": "divisão C/NR"},
+          {"id": "sarjeta", "rotulo": "Sarjeta", "unidade": "m", "fontes": [{"ficha": "sarjeta", "campo": "extensao"}], "pendente": "divisão C/NR"},
+          {"id": "valeta_corte", "rotulo": "Valeta de corte", "unidade": "m", "fontes": [{"ficha": "valeta", "campo": "extensao", "filtro": "situacao == 'CORTE'"}], "pendente": "divisão C/NR"},
+          {"id": "valeta_aterro", "rotulo": "Valeta de aterro", "unidade": "m", "fontes": [{"ficha": "valeta", "campo": "extensao", "filtro": "situacao == 'ATERRO'"}], "pendente": "divisão C/NR"},
+          {"id": "descidas", "rotulo": "Descidas d'água", "unidade": "m", "fontes": [{"ficha": "descida_dagua", "campo": "extensao"}], "pendente": "divisão C/NR"},
+          {"id": "volume_bueiros", "rotulo": "Volume de bueiros", "unidade": "m³", "status": "confirmar", "fontes": [{"ficha": "oac", "campo": "volume"}]},
+          {"id": "caiacao", "rotulo": "Caiação", "unidade": "m²", "fontes": [{"ficha": "meio_fio", "campo": "caiacao"}, {"ficha": "sarjeta", "campo": "caiacao"}, {"ficha": "oae", "campo": "caiacao_total"}]},
+          {"id": "oae", "rotulo": "OAE", "unidade": "m", "fontes": [{"ficha": "oae", "campo": "extensao_total"}]}
+        ]
+      },
+      {
+        "nome": "Segurança",
+        "itens": [
+          {"id": "area_placas", "rotulo": "Área de placas", "unidade": "m²", "fontes": [{"ficha": "sinalizacao_vertical", "campo": "area_placa"}]},
+          {"id": "suportes_MD", "rotulo": "Suportes de madeira", "unidade": "un", "fontes": [{"ficha": "sinalizacao_vertical", "campo": "suporte_qtd", "filtro": "suporte_tipo == 'MD'"}]},
+          {"id": "suportes_MT", "rotulo": "Suportes metálicos", "unidade": "un", "fontes": [{"ficha": "sinalizacao_vertical", "campo": "suporte_qtd", "filtro": "suporte_tipo == 'MT'"}]},
+          {"id": "suportes_PL", "rotulo": "Suportes poliméricos", "unidade": "un", "fontes": [{"ficha": "sinalizacao_vertical", "campo": "suporte_qtd", "filtro": "suporte_tipo == 'PL'"}]},
+          {"id": "tachas_M", "rotulo": "Tachas e tachões monodirecionais", "unidade": "un", "fontes": [{"ficha": "tacha", "campo": "quantidade", "filtro": "direcao == 'M'"}], "nota": "Leitura de M/B como mono/bidirecional — confirmar"},
+          {"id": "tachas_B", "rotulo": "Tachas e tachões bidirecionais", "unidade": "un", "fontes": [{"ficha": "tacha", "campo": "quantidade", "filtro": "direcao == 'B'"}]},
+          {"id": "defensas", "rotulo": "Defensas", "unidade": "m", "fontes": [{"ficha": "defensa", "campo": "extensao"}]},
+          {"id": "guarda_corpo_C", "rotulo": "Guarda-corpo de concreto", "unidade": "m", "fontes": [{"ficha": "oae", "subtabela": "dispositivos", "campo": "extensao", "filtro": "tipo == 'GCC'"}]},
+          {"id": "guarda_corpo_M", "rotulo": "Guarda-corpo metálico", "unidade": "m", "fontes": [{"ficha": "oae", "subtabela": "dispositivos", "campo": "extensao", "filtro": "tipo == 'GCM'"}]},
+          {"id": "new_jersey", "rotulo": "Barreira New Jersey", "unidade": "m", "fontes": [{"ficha": "oae", "subtabela": "dispositivos", "campo": "extensao", "filtro": "tipo == 'BNJ'"}]}
+        ]
+      }
+    ]
+  },
+
+  "pendencias": [
+    {"id": "P1", "tema": "Lista IPR 736", "o_que": "Carregar os tipos do Álbum de Drenagem (5ª ed., 2018) em listas.tipo_ipr736 e, se possível, ligar cada tipo a forma (OAC) e a corte/aterro (valeta)"},
+    {"id": "P2", "tema": "C e NR", "o_que": "Definir as siglas da drenagem no resumo e de qual campo da ficha sai a divisão"},
+    {"id": "P3", "tema": "Km de faixa e de acostamento", "o_que": "Confirmar fórmulas, inclusive se a faixa adicional conta 1 ou 2 faixas pelo lado"},
+    {"id": "P4", "tema": "Volume de bueiro", "o_que": "Confirmar fórmula e como tratar celular de base ≠ altura"},
+    {"id": "P5", "tema": "Área de marca longitudinal", "o_que": "Confirmar fórmula com cadência t:e"},
+    {"id": "P6", "tema": "Capina no resumo", "o_que": "Confirmar se soma meio-fio, sarjeta e placas à ficha 10"},
+    {"id": "P7", "tema": "Tachas M/B", "o_que": "Confirmar que M e B no resumo são monodirecional e bidirecional"},
+    {"id": "P8", "tema": "Campos propostos", "o_que": "Validar os campos marcados 'proposta': situação da valeta, forma da OAC, croqui do DSM, justificativa do Anexo V"}
+  ]
+}
