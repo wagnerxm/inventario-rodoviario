@@ -1,3 +1,4 @@
 ﻿.claude/
 *.log
 .tmp-snv/
+node_modules/

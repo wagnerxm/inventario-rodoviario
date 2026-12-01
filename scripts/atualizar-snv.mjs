@@ -22,6 +22,13 @@ import { execFileSync } from 'node:child_process';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 
+/* O servidor do DNIT demora para aceitar a conexão; o fetch do Node desiste em 10 s. Com o pacote undici instalado
+   (a tarefa do GitHub instala), o prazo passa a 60 s para conectar e 30 min para baixar. */
+try {
+  const { Agent, setGlobalDispatcher } = await import('undici');
+  setGlobalDispatcher(new Agent({ connect: { timeout: 60000 }, headersTimeout: 180000, bodyTimeout: 1800000 }));
+} catch { /* sem undici: prazos padrão */ }
+
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SAIDA = join(RAIZ, 'data', 'snv');
 const TMP = join(RAIZ, '.tmp-snv');
