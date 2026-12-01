@@ -555,6 +555,8 @@ function preencherDoSNV(c, e) {
   if (codigos.length && (!c.snv_codigos?.length || c._auto_codigos)) { c.snv_codigos = codigos; c._auto_codigos = true; }
   const ini = segs[0].i, fim = segs[segs.length - 1].f;
   if (ini && fim && (vazio(c.trecho) || c._auto_trecho)) { c.trecho = `${ini} – ${fim}`; c._auto_trecho = true; }
+  const uls = [...new Set(segs.map(s => s.u).filter(Boolean))];
+  if (uls.length && (vazio(c.unidade_local) || c._auto_ul)) { c.unidade_local = uls.join(' / '); c._auto_ul = true; }
 }
 async function abrirCab(inv) {
   const cab = inv ? structuredClone(inv.cab) : { data: hoje() };
@@ -1083,6 +1085,7 @@ function atribuirCab(el) {
   c[id] = el.type === 'checkbox' ? el.checked : el.dataset.num ? parseNum(el.value) : el.dataset.lista ? el.value.split(',').map(s => s.trim()).filter(Boolean) : el.value;
   if (id === 'trecho') c._auto_trecho = false;
   if (id === 'snv_codigos') c._auto_codigos = false;
+  if (id === 'unidade_local') c._auto_ul = false;
   const x = $('#cab-ext');
   if (x) x.textContent = `${fmt(typeof c.km_final === 'number' && typeof c.km_inicial === 'number' ? c.km_final - c.km_inicial : NaN, 1)} km`;
   const e = S.cabEdit.eixo;
@@ -1090,6 +1093,7 @@ function atribuirCab(el) {
     preencherDoSNV(c, e);
     const t = $('[data-cab=trecho]'); if (t && c._auto_trecho) t.value = c.trecho;
     const s = $('[data-cab=snv_codigos]'); if (s && c._auto_codigos) s.value = c.snv_codigos.join(', ');
+    const u = $('[data-cab=unidade_local]'); if (u && c._auto_ul) u.value = c.unidade_local;
     const l = $('#segs-lista'); if (l) l.innerHTML = listaSegmentos(c, e);
   }
 }

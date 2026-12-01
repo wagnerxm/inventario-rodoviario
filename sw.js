@@ -1,5 +1,5 @@
 // Guarda o app no aparelho para funcionar sem sinal. Mude VERSAO a cada atualização dos arquivos.
-const VERSAO = 'inventario-v4';
+const VERSAO = 'inventario-v5';
 const ARQUIVOS = ['./', 'index.html', 'app.js', 'xlsx.js', 'fichas.json', 'manifest.webmanifest', 'icon.svg'];
 
 self.addEventListener('install', e => {

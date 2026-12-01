@@ -186,7 +186,8 @@ const COLUNAS = {
   kf: ['vl_km_fina', 'vl_km_final', 'km_final', 'km_fim'],
   inicio: ['ds_local_i', 'ds_local_inicio', 'ds_loc_ini', 'local_inicio', 'ds_inicio'],
   fim: ['ds_local_f', 'ds_local_fim', 'ds_loc_fim', 'local_fim', 'ds_fim'],
-  sup: ['ds_sup_fed', 'sg_sup_fed', 'ds_superfi', 'superficie']
+  sup: ['ds_sup_fed', 'sg_sup_fed', 'ds_superfi', 'superficie'],
+  ul: ['ul', 'ds_ul', 'nm_ul', 'unidade_local']
 };
 function mapearColunas(props) {
   const chaves = Object.keys(props).map(k => k.toLowerCase());
@@ -254,7 +255,7 @@ function montarRodovia(segs, br, uf, snv) {
       km.push(Math.round((s.ki + (acum[i] / total) * (s.kf - s.ki)) * 1000) / 1000);
     }
   }
-  const segmentos = segs.map(s => ({ c: s.codigo, ki: s.ki, kf: s.kf, i: s.inicio, f: s.fim, s: s.sup }));
+  const segmentos = segs.map(s => ({ c: s.codigo, ki: s.ki, kf: s.kf, i: s.inicio, f: s.fim, s: s.sup, u: s.ul }));
   return {
     br, uf, snv, km_min: Math.min(...segs.map(s => s.ki)), km_max: Math.max(...segs.map(s => s.kf)),
     segmentos, eixo: { lat, lon, km }
@@ -314,7 +315,7 @@ async function main() {
     (porRodovia[`${br}-${uf}`] ||= []).push({
       ki: Math.min(ki, kf), kf: Math.max(ki, kf), pts: ki <= kf ? pts : pts.reverse(),
       codigo: valor(p, col.codigo) != null ? String(valor(p, col.codigo)).trim() : null,
-      inicio: valor(p, col.inicio), fim: valor(p, col.fim), sup: valor(p, col.sup)
+      inicio: valor(p, col.inicio), fim: valor(p, col.fim), sup: valor(p, col.sup), ul: valor(p, col.ul)
     });
   }
 

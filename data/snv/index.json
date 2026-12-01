@@ -1,0 +1,3287 @@
+{
+ "snv": "202610a",
+ "camada": "SNV Bases Geométricas (2013-Atual) (SHP)/202610A.zip",
+ "atualizado": "2026-12-01",
+ "fonte": "DNIT – Acervo PNV e SNV",
+ "colunas": {
+  "br": "vl_br",
+  "uf": "sg_uf",
+  "tipo": "sg_tipo_tr",
+  "codigo": "vl_codigo",
+  "ki": "vl_km_inic",
+  "kf": "vl_km_fina",
+  "inicio": "ds_local_i",
+  "fim": "ds_local_f",
+  "sup": "ds_sup_fed",
+  "ul": "ul"
+ },
+ "rodovias": [
+  {
+   "br": "010",
+   "uf": "DF",
+   "km_min": 0,
+   "km_max": 45,
+   "segs": 10,
+   "arquivo": "BR-010-DF.json",
+   "b": 3732
+  },
+  {
+   "br": "010",
+   "uf": "GO",
+   "km_min": 0,
+   "km_max": 305.7,
+   "segs": 13,
+   "arquivo": "BR-010-GO.json",
+   "b": 20856
+  },
+  {
+   "br": "010",
+   "uf": "MA",
+   "km_min": 0,
+   "km_max": 378.6,
+   "segs": 12,
+   "arquivo": "BR-010-MA.json",
+   "b": 16690
+  },
+  {
+   "br": "010",
+   "uf": "PA",
+   "km_min": 0,
+   "km_max": 455.8,
+   "segs": 25,
+   "arquivo": "BR-010-PA.json",
+   "b": 21623
+  },
+  {
+   "br": "010",
+   "uf": "TO",
+   "km_min": 0,
+   "km_max": 854.4,
+   "segs": 41,
+   "arquivo": "BR-010-TO.json",
+   "b": 99253
+  },
+  {
+   "br": "020",
+   "uf": "BA",
+   "km_min": 0,
+   "km_max": 784.1,
+   "segs": 18,
+   "arquivo": "BR-020-BA.json",
+   "b": 33209
+  },
+  {
+   "br": "020",
+   "uf": "CE",
+   "km_min": 0,
+   "km_max": 418.6,
+   "segs": 15,
+   "arquivo": "BR-020-CE.json",
+   "b": 30722
+  },
+  {
+   "br": "020",
+   "uf": "DF",
+   "km_min": 0,
+   "km_max": 58.9,
+   "segs": 14,
+   "arquivo": "BR-020-DF.json",
+   "b": 5028
+  },
+  {
+   "br": "020",
+   "uf": "GO",
+   "km_min": 0,
+   "km_max": 254.1,
+   "segs": 11,
+   "arquivo": "BR-020-GO.json",
+   "b": 13095
+  },
+  {
+   "br": "020",
+   "uf": "PI",
+   "km_min": 0,
+   "km_max": 415.1,
+   "segs": 15,
+   "arquivo": "BR-020-PI.json",
+   "b": 14823
+  },
+  {
+   "br": "030",
+   "uf": "BA",
+   "km_min": 0,
+   "km_max": 919.4,
+   "segs": 43,
+   "arquivo": "BR-030-BA.json",
+   "b": 108804
+  },
+  {
+   "br": "030",
+   "uf": "DF",
+   "km_min": 0,
+   "km_max": 58.9,
+   "segs": 14,
+   "arquivo": "BR-030-DF.json",
+   "b": 5028
+  },
+  {
+   "br": "030",
+   "uf": "GO",
+   "km_min": 0,
+   "km_max": 245.8,
+   "segs": 13,
+   "arquivo": "BR-030-GO.json",
+   "b": 16629
+  },
+  {
+   "br": "040",
+   "uf": "DF",
+   "km_min": 0,
+   "km_max": 8.4,
+   "segs": 5,
+   "arquivo": "BR-040-DF.json",
+   "b": 1316
+  },
+  {
+   "br": "040",
+   "uf": "GO",
+   "km_min": 0,
+   "km_max": 157.3,
+   "segs": 3,
+   "arquivo": "BR-040-GO.json",
+   "b": 12772
+  },
+  {
+   "br": "040",
+   "uf": "MG",
+   "km_min": 0,
+   "km_max": 831.2,
+   "segs": 45,
+   "arquivo": "BR-040-MG.json",
+   "b": 110201
+  },
+  {
+   "br": "040",
+   "uf": "RJ",
+   "km_min": 0,
+   "km_max": 142.6,
+   "segs": 23,
+   "arquivo": "BR-040-RJ.json",
+   "b": 37838
+  },
+  {
+   "br": "050",
+   "uf": "DF",
+   "km_min": 0,
+   "km_max": 8.4,
+   "segs": 5,
+   "arquivo": "BR-050-DF.json",
+   "b": 1316
+  },
+  {
+   "br": "050",
+   "uf": "GO",
+   "km_min": 0,
+   "km_max": 314.2,
+   "segs": 15,
+   "arquivo": "BR-050-GO.json",
+   "b": 25060
+  },
+  {
+   "br": "050",
+   "uf": "MG",
+   "km_min": 0,
+   "km_max": 206.8,
+   "segs": 12,
+   "arquivo": "BR-050-MG.json",
+   "b": 14105
+  },
+  {
+   "br": "050",
+   "uf": "SP",
+   "km_min": 0,
+   "km_max": 495,
+   "segs": 49,
+   "arquivo": "BR-050-SP.json",
+   "b": 32266
+  },
+  {
+   "br": "060",
+   "uf": "DF",
+   "km_min": 0,
+   "km_max": 31.6,
+   "segs": 7,
+   "arquivo": "BR-060-DF.json",
+   "b": 3540
+  },
+  {
+   "br": "060",
+   "uf": "GO",
+   "km_min": 0,
+   "km_max": 652.9,
+   "segs": 37,
+   "arquivo": "BR-060-GO.json",
+   "b": 51098
+  },
+  {
+   "br": "060",
+   "uf": "MS",
+   "km_min": 0,
+   "km_max": 682.9,
+   "segs": 42,
+   "arquivo": "BR-060-MS.json",
+   "b": 33363
+  },
+  {
+   "br": "070",
+   "uf": "DF",
+   "km_min": 0,
+   "km_max": 20.6,
+   "segs": 4,
+   "arquivo": "BR-070-DF.json",
+   "b": 2732
+  },
+  {
+   "br": "070",
+   "uf": "GO",
+   "km_min": 0,
+   "km_max": 484.2,
+   "segs": 27,
+   "arquivo": "BR-070-GO.json",
+   "b": 44595
+  },
+  {
+   "br": "070",
+   "uf": "MT",
+   "km_min": 0,
+   "km_max": 825.1,
+   "segs": 44,
+   "arquivo": "BR-070-MT.json",
+   "b": 67996
+  },
+  {
+   "br": "080",
+   "uf": "DF",
+   "km_min": 0,
+   "km_max": 39.5,
+   "segs": 10,
+   "arquivo": "BR-080-DF.json",
+   "b": 4770
+  },
+  {
+   "br": "080",
+   "uf": "GO",
+   "km_min": 0,
+   "km_max": 431.8,
+   "segs": 19,
+   "arquivo": "BR-080-GO.json",
+   "b": 25443
+  },
+  {
+   "br": "080",
+   "uf": "MT",
+   "km_min": 0,
+   "km_max": 201,
+   "segs": 2,
+   "arquivo": "BR-080-MT.json",
+   "b": 14158
+  },
+  {
+   "br": "101",
+   "uf": "AL",
+   "km_min": 0,
+   "km_max": 250.1,
+   "segs": 29,
+   "arquivo": "BR-101-AL.json",
+   "b": 38870
+  },
+  {
+   "br": "101",
+   "uf": "BA",
+   "km_min": 0,
+   "km_max": 956.1,
+   "segs": 62,
+   "arquivo": "BR-101-BA.json",
+   "b": 149100
+  },
+  {
+   "br": "101",
+   "uf": "ES",
+   "km_min": 0,
+   "km_max": 450,
+   "segs": 39,
+   "arquivo": "BR-101-ES.json",
+   "b": 70016
+  },
+  {
+   "br": "101",
+   "uf": "PB",
+   "km_min": 0,
+   "km_max": 127.7,
+   "segs": 13,
+   "arquivo": "BR-101-PB.json",
+   "b": 11400
+  },
+  {
+   "br": "101",
+   "uf": "PE",
+   "km_min": 0,
+   "km_max": 214.5,
+   "segs": 26,
+   "arquivo": "BR-101-PE.json",
+   "b": 35628
+  },
+  {
+   "br": "101",
+   "uf": "PR",
+   "km_min": 0,
+   "km_max": 155,
+   "segs": 4,
+   "arquivo": "BR-101-PR.json",
+   "b": 985
+  },
+  {
+   "br": "101",
+   "uf": "RJ",
+   "km_min": 0,
+   "km_max": 599.1,
+   "segs": 53,
+   "arquivo": "BR-101-RJ.json",
+   "b": 116118
+  },
+  {
+   "br": "101",
+   "uf": "RN",
+   "km_min": 0,
+   "km_max": 176.5,
+   "segs": 33,
+   "arquivo": "BR-101-RN.json",
+   "b": 17571
+  },
+  {
+   "br": "101",
+   "uf": "RS",
+   "km_min": 0,
+   "km_max": 410.1,
+   "segs": 27,
+   "arquivo": "BR-101-RS.json",
+   "b": 32960
+  },
+  {
+   "br": "101",
+   "uf": "SC",
+   "km_min": 0,
+   "km_max": 462.2,
+   "segs": 49,
+   "arquivo": "BR-101-SC.json",
+   "b": 56097
+  },
+  {
+   "br": "101",
+   "uf": "SE",
+   "km_min": 0,
+   "km_max": 206.7,
+   "segs": 35,
+   "arquivo": "BR-101-SE.json",
+   "b": 27562
+  },
+  {
+   "br": "101",
+   "uf": "SP",
+   "km_min": 0,
+   "km_max": 569.6,
+   "segs": 29,
+   "arquivo": "BR-101-SP.json",
+   "b": 71429
+  },
+  {
+   "br": "104",
+   "uf": "AL",
+   "km_min": 0,
+   "km_max": 109.4,
+   "segs": 14,
+   "arquivo": "BR-104-AL.json",
+   "b": 18819
+  },
+  {
+   "br": "104",
+   "uf": "PB",
+   "km_min": 0,
+   "km_max": 199.5,
+   "segs": 20,
+   "arquivo": "BR-104-PB.json",
+   "b": 24371
+  },
+  {
+   "br": "104",
+   "uf": "PE",
+   "km_min": 0,
+   "km_max": 146.2,
+   "segs": 15,
+   "arquivo": "BR-104-PE.json",
+   "b": 20673
+  },
+  {
+   "br": "104",
+   "uf": "RN",
+   "km_min": 0,
+   "km_max": 215.8,
+   "segs": 20,
+   "arquivo": "BR-104-RN.json",
+   "b": 28683
+  },
+  {
+   "br": "110",
+   "uf": "AL",
+   "km_min": 0,
+   "km_max": 16.1,
+   "segs": 3,
+   "arquivo": "BR-110-AL.json",
+   "b": 1687
+  },
+  {
+   "br": "110",
+   "uf": "BA",
+   "km_min": 0,
+   "km_max": 404.6,
+   "segs": 27,
+   "arquivo": "BR-110-BA.json",
+   "b": 39319
+  },
+  {
+   "br": "110",
+   "uf": "PB",
+   "km_min": 0,
+   "km_max": 193.8,
+   "segs": 21,
+   "arquivo": "BR-110-PB.json",
+   "b": 17368
+  },
+  {
+   "br": "110",
+   "uf": "PE",
+   "km_min": 0,
+   "km_max": 266.1,
+   "segs": 13,
+   "arquivo": "BR-110-PE.json",
+   "b": 23447
+  },
+  {
+   "br": "110",
+   "uf": "RN",
+   "km_min": 0,
+   "km_max": 187.9,
+   "segs": 19,
+   "arquivo": "BR-110-RN.json",
+   "b": 17564
+  },
+  {
+   "br": "116",
+   "uf": "BA",
+   "km_min": 0,
+   "km_max": 944.6,
+   "segs": 52,
+   "arquivo": "BR-116-BA.json",
+   "b": 55380
+  },
+  {
+   "br": "116",
+   "uf": "CE",
+   "km_min": 0,
+   "km_max": 548.2,
+   "segs": 42,
+   "arquivo": "BR-116-CE.json",
+   "b": 43236
+  },
+  {
+   "br": "116",
+   "uf": "MG",
+   "km_min": 0,
+   "km_max": 816.7,
+   "segs": 43,
+   "arquivo": "BR-116-MG.json",
+   "b": 157348
+  },
+  {
+   "br": "116",
+   "uf": "PB",
+   "km_min": 0,
+   "km_max": 13.4,
+   "segs": 2,
+   "arquivo": "BR-116-PB.json",
+   "b": 1599
+  },
+  {
+   "br": "116",
+   "uf": "PE",
+   "km_min": 0,
+   "km_max": 91.5,
+   "segs": 5,
+   "arquivo": "BR-116-PE.json",
+   "b": 7578
+  },
+  {
+   "br": "116",
+   "uf": "PR",
+   "km_min": 0,
+   "km_max": 214.9,
+   "segs": 15,
+   "arquivo": "BR-116-PR.json",
+   "b": 29103
+  },
+  {
+   "br": "116",
+   "uf": "RJ",
+   "km_min": 0,
+   "km_max": 339.6,
+   "segs": 44,
+   "arquivo": "BR-116-RJ.json",
+   "b": 72756
+  },
+  {
+   "br": "116",
+   "uf": "RS",
+   "km_min": 0,
+   "km_max": 660.3,
+   "segs": 43,
+   "arquivo": "BR-116-RS.json",
+   "b": 94457
+  },
+  {
+   "br": "116",
+   "uf": "SC",
+   "km_min": 0,
+   "km_max": 310.5,
+   "segs": 17,
+   "arquivo": "BR-116-SC.json",
+   "b": 40150
+  },
+  {
+   "br": "116",
+   "uf": "SP",
+   "km_min": 0,
+   "km_max": 562.1,
+   "segs": 40,
+   "arquivo": "BR-116-SP.json",
+   "b": 78663
+  },
+  {
+   "br": "120",
+   "uf": "MG",
+   "km_min": 0,
+   "km_max": 813.8,
+   "segs": 44,
+   "arquivo": "BR-120-MG.json",
+   "b": 221649
+  },
+  {
+   "br": "120",
+   "uf": "RJ",
+   "km_min": 0,
+   "km_max": 180.1,
+   "segs": 10,
+   "arquivo": "BR-120-RJ.json",
+   "b": 5303
+  },
+  {
+   "br": "122",
+   "uf": "BA",
+   "km_min": 0,
+   "km_max": 878.7,
+   "segs": 41,
+   "arquivo": "BR-122-BA.json",
+   "b": 65735
+  },
+  {
+   "br": "122",
+   "uf": "CE",
+   "km_min": 0,
+   "km_max": 448.4,
+   "segs": 29,
+   "arquivo": "BR-122-CE.json",
+   "b": 33019
+  },
+  {
+   "br": "122",
+   "uf": "MG",
+   "km_min": 0,
+   "km_max": 279.6,
+   "segs": 9,
+   "arquivo": "BR-122-MG.json",
+   "b": 22155
+  },
+  {
+   "br": "122",
+   "uf": "PE",
+   "km_min": 0,
+   "km_max": 310.9,
+   "segs": 12,
+   "arquivo": "BR-122-PE.json",
+   "b": 13491
+  },
+  {
+   "br": "135",
+   "uf": "BA",
+   "km_min": 0,
+   "km_max": 479.7,
+   "segs": 25,
+   "arquivo": "BR-135-BA.json",
+   "b": 44506
+  },
+  {
+   "br": "135",
+   "uf": "MA",
+   "km_min": 0,
+   "km_max": 603.9,
+   "segs": 39,
+   "arquivo": "BR-135-MA.json",
+   "b": 57733
+  },
+  {
+   "br": "135",
+   "uf": "MG",
+   "km_min": 0,
+   "km_max": 783.3,
+   "segs": 30,
+   "arquivo": "BR-135-MG.json",
+   "b": 75839
+  },
+  {
+   "br": "135",
+   "uf": "PI",
+   "km_min": 0,
+   "km_max": 648.2,
+   "segs": 30,
+   "arquivo": "BR-135-PI.json",
+   "b": 46085
+  },
+  {
+   "br": "146",
+   "uf": "MG",
+   "km_min": 0,
+   "km_max": 597.4,
+   "segs": 36,
+   "arquivo": "BR-146-MG.json",
+   "b": 180816
+  },
+  {
+   "br": "146",
+   "uf": "SP",
+   "km_min": 0,
+   "km_max": 61.2,
+   "segs": 4,
+   "arquivo": "BR-146-SP.json",
+   "b": 5597
+  },
+  {
+   "br": "153",
+   "uf": "GO",
+   "km_min": 0,
+   "km_max": 703.6,
+   "segs": 47,
+   "arquivo": "BR-153-GO.json",
+   "b": 50293
+  },
+  {
+   "br": "153",
+   "uf": "MG",
+   "km_min": 0,
+   "km_max": 246.7,
+   "segs": 10,
+   "arquivo": "BR-153-MG.json",
+   "b": 16001
+  },
+  {
+   "br": "153",
+   "uf": "PA",
+   "km_min": 0,
+   "km_max": 152.1,
+   "segs": 5,
+   "arquivo": "BR-153-PA.json",
+   "b": 9076
+  },
+  {
+   "br": "153",
+   "uf": "PR",
+   "km_min": 0,
+   "km_max": 523.8,
+   "segs": 43,
+   "arquivo": "BR-153-PR.json",
+   "b": 82978
+  },
+  {
+   "br": "153",
+   "uf": "RS",
+   "km_min": 0,
+   "km_max": 694,
+   "segs": 36,
+   "arquivo": "BR-153-RS.json",
+   "b": 92189
+  },
+  {
+   "br": "153",
+   "uf": "SC",
+   "km_min": 0,
+   "km_max": 120,
+   "segs": 10,
+   "arquivo": "BR-153-SC.json",
+   "b": 28482
+  },
+  {
+   "br": "153",
+   "uf": "SP",
+   "km_min": 0,
+   "km_max": 347.3,
+   "segs": 29,
+   "arquivo": "BR-153-SP.json",
+   "b": 23500
+  },
+  {
+   "br": "153",
+   "uf": "TO",
+   "km_min": 0,
+   "km_max": 801.9,
+   "segs": 51,
+   "arquivo": "BR-153-TO.json",
+   "b": 38756
+  },
+  {
+   "br": "154",
+   "uf": "GO",
+   "km_min": 0,
+   "km_max": 41,
+   "segs": 6,
+   "arquivo": "BR-154-GO.json",
+   "b": 4558
+  },
+  {
+   "br": "154",
+   "uf": "MG",
+   "km_min": 0,
+   "km_max": 207.3,
+   "segs": 14,
+   "arquivo": "BR-154-MG.json",
+   "b": 21417
+  },
+  {
+   "br": "154",
+   "uf": "SP",
+   "km_min": 0,
+   "km_max": 270.3,
+   "segs": 11,
+   "arquivo": "BR-154-SP.json",
+   "b": 4980
+  },
+  {
+   "br": "155",
+   "uf": "PA",
+   "km_min": 0,
+   "km_max": 344.4,
+   "segs": 5,
+   "arquivo": "BR-155-PA.json",
+   "b": 17019
+  },
+  {
+   "br": "156",
+   "uf": "AP",
+   "km_min": 0,
+   "km_max": 802.4,
+   "segs": 26,
+   "arquivo": "BR-156-AP.json",
+   "b": 87194
+  },
+  {
+   "br": "156",
+   "uf": "PA",
+   "km_min": 0,
+   "km_max": 300,
+   "segs": 1,
+   "arquivo": "BR-156-PA.json",
+   "b": 35373
+  },
+  {
+   "br": "158",
+   "uf": "GO",
+   "km_min": 0,
+   "km_max": 445.6,
+   "segs": 22,
+   "arquivo": "BR-158-GO.json",
+   "b": 30445
+  },
+  {
+   "br": "158",
+   "uf": "MS",
+   "km_min": 0,
+   "km_max": 359,
+   "segs": 25,
+   "arquivo": "BR-158-MS.json",
+   "b": 21728
+  },
+  {
+   "br": "158",
+   "uf": "MT",
+   "km_min": 0,
+   "km_max": 802.2,
+   "segs": 34,
+   "arquivo": "BR-158-MT.json",
+   "b": 53161
+  },
+  {
+   "br": "158",
+   "uf": "PA",
+   "km_min": 0,
+   "km_max": 889.6,
+   "segs": 16,
+   "arquivo": "BR-158-PA.json",
+   "b": 18661
+  },
+  {
+   "br": "158",
+   "uf": "PR",
+   "km_min": 0,
+   "km_max": 561.6,
+   "segs": 32,
+   "arquivo": "BR-158-PR.json",
+   "b": 68704
+  },
+  {
+   "br": "158",
+   "uf": "RS",
+   "km_min": 0,
+   "km_max": 570.1,
+   "segs": 34,
+   "arquivo": "BR-158-RS.json",
+   "b": 69190
+  },
+  {
+   "br": "158",
+   "uf": "SC",
+   "km_min": 0,
+   "km_max": 152.6,
+   "segs": 15,
+   "arquivo": "BR-158-SC.json",
+   "b": 35720
+  },
+  {
+   "br": "158",
+   "uf": "SP",
+   "km_min": 0,
+   "km_max": 179.6,
+   "segs": 13,
+   "arquivo": "BR-158-SP.json",
+   "b": 5944
+  },
+  {
+   "br": "163",
+   "uf": "MS",
+   "km_min": 0,
+   "km_max": 845.9,
+   "segs": 52,
+   "arquivo": "BR-163-MS.json",
+   "b": 53130
+  },
+  {
+   "br": "163",
+   "uf": "MT",
+   "km_min": 0,
+   "km_max": 1121.7,
+   "segs": 72,
+   "arquivo": "BR-163-MT.json",
+   "b": 74427
+  },
+  {
+   "br": "163",
+   "uf": "PA",
+   "km_min": 0,
+   "km_max": 2000,
+   "segs": 54,
+   "arquivo": "BR-163-PA.json",
+   "b": 142392
+  },
+  {
+   "br": "163",
+   "uf": "PR",
+   "km_min": 0,
+   "km_max": 354.2,
+   "segs": 34,
+   "arquivo": "BR-163-PR.json",
+   "b": 55187
+  },
+  {
+   "br": "163",
+   "uf": "RS",
+   "km_min": 0,
+   "km_max": 26,
+   "segs": 4,
+   "arquivo": "BR-163-RS.json",
+   "b": 7103
+  },
+  {
+   "br": "163",
+   "uf": "SC",
+   "km_min": 0,
+   "km_max": 122.9,
+   "segs": 11,
+   "arquivo": "BR-163-SC.json",
+   "b": 25755
+  },
+  {
+   "br": "174",
+   "uf": "AM",
+   "km_min": 0,
+   "km_max": 1140.2,
+   "segs": 55,
+   "arquivo": "BR-174-AM.json",
+   "b": 53617
+  },
+  {
+   "br": "174",
+   "uf": "MT",
+   "km_min": 0,
+   "km_max": 1233.8,
+   "segs": 35,
+   "arquivo": "BR-174-MT.json",
+   "b": 51289
+  },
+  {
+   "br": "174",
+   "uf": "RO",
+   "km_min": 0,
+   "km_max": 78.9,
+   "segs": 5,
+   "arquivo": "BR-174-RO.json",
+   "b": 6684
+  },
+  {
+   "br": "174",
+   "uf": "RR",
+   "km_min": 0,
+   "km_max": 714.8,
+   "segs": 77,
+   "arquivo": "BR-174-RR.json",
+   "b": 52312
+  },
+  {
+   "br": "210",
+   "uf": "AM",
+   "km_min": 0,
+   "km_max": 878.8,
+   "segs": 12,
+   "arquivo": "BR-210-AM.json",
+   "b": 2589
+  },
+  {
+   "br": "210",
+   "uf": "AP",
+   "km_min": 0,
+   "km_max": 471.2,
+   "segs": 11,
+   "arquivo": "BR-210-AP.json",
+   "b": 26495
+  },
+  {
+   "br": "210",
+   "uf": "PA",
+   "km_min": 0,
+   "km_max": 589.6,
+   "segs": 10,
+   "arquivo": "BR-210-PA.json",
+   "b": 1997
+  },
+  {
+   "br": "210",
+   "uf": "RR",
+   "km_min": 0,
+   "km_max": 528.2,
+   "segs": 31,
+   "arquivo": "BR-210-RR.json",
+   "b": 26318
+  },
+  {
+   "br": "222",
+   "uf": "CE",
+   "km_min": 0,
+   "km_max": 347.3,
+   "segs": 23,
+   "arquivo": "BR-222-CE.json",
+   "b": 34422
+  },
+  {
+   "br": "222",
+   "uf": "MA",
+   "km_min": 0,
+   "km_max": 739.2,
+   "segs": 33,
+   "arquivo": "BR-222-MA.json",
+   "b": 60315
+  },
+  {
+   "br": "222",
+   "uf": "PA",
+   "km_min": 0,
+   "km_max": 510.7,
+   "segs": 12,
+   "arquivo": "BR-222-PA.json",
+   "b": 16900
+  },
+  {
+   "br": "222",
+   "uf": "PI",
+   "km_min": 0,
+   "km_max": 219.9,
+   "segs": 11,
+   "arquivo": "BR-222-PI.json",
+   "b": 24973
+  },
+  {
+   "br": "226",
+   "uf": "CE",
+   "km_min": 0,
+   "km_max": 393.4,
+   "segs": 20,
+   "arquivo": "BR-226-CE.json",
+   "b": 49292
+  },
+  {
+   "br": "226",
+   "uf": "MA",
+   "km_min": 0,
+   "km_max": 599,
+   "segs": 16,
+   "arquivo": "BR-226-MA.json",
+   "b": 45210
+  },
+  {
+   "br": "226",
+   "uf": "PI",
+   "km_min": 0,
+   "km_max": 278.4,
+   "segs": 15,
+   "arquivo": "BR-226-PI.json",
+   "b": 21170
+  },
+  {
+   "br": "226",
+   "uf": "RN",
+   "km_min": 0,
+   "km_max": 421.1,
+   "segs": 43,
+   "arquivo": "BR-226-RN.json",
+   "b": 42579
+  },
+  {
+   "br": "226",
+   "uf": "TO",
+   "km_min": 0,
+   "km_max": 71.3,
+   "segs": 4,
+   "arquivo": "BR-226-TO.json",
+   "b": 3726
+  },
+  {
+   "br": "230",
+   "uf": "AM",
+   "km_min": 0,
+   "km_max": 1518.4,
+   "segs": 74,
+   "arquivo": "BR-230-AM.json",
+   "b": 72440
+  },
+  {
+   "br": "230",
+   "uf": "CE",
+   "km_min": 0,
+   "km_max": 242.6,
+   "segs": 13,
+   "arquivo": "BR-230-CE.json",
+   "b": 11098
+  },
+  {
+   "br": "230",
+   "uf": "MA",
+   "km_min": 0,
+   "km_max": 669.8,
+   "segs": 20,
+   "arquivo": "BR-230-MA.json",
+   "b": 49615
+  },
+  {
+   "br": "230",
+   "uf": "PA",
+   "km_min": 0,
+   "km_max": 1584.9,
+   "segs": 46,
+   "arquivo": "BR-230-PA.json",
+   "b": 210522
+  },
+  {
+   "br": "230",
+   "uf": "PB",
+   "km_min": 0,
+   "km_max": 517.1,
+   "segs": 56,
+   "arquivo": "BR-230-PB.json",
+   "b": 46824
+  },
+  {
+   "br": "230",
+   "uf": "PI",
+   "km_min": 0,
+   "km_max": 310.5,
+   "segs": 21,
+   "arquivo": "BR-230-PI.json",
+   "b": 19533
+  },
+  {
+   "br": "230",
+   "uf": "TO",
+   "km_min": 0,
+   "km_max": 146.4,
+   "segs": 11,
+   "arquivo": "BR-230-TO.json",
+   "b": 9097
+  },
+  {
+   "br": "232",
+   "uf": "PE",
+   "km_min": 0,
+   "km_max": 558.7,
+   "segs": 39,
+   "arquivo": "BR-232-PE.json",
+   "b": 46775
+  },
+  {
+   "br": "235",
+   "uf": "BA",
+   "km_min": 0,
+   "km_max": 673.7,
+   "segs": 22,
+   "arquivo": "BR-235-BA.json",
+   "b": 58597
+  },
+  {
+   "br": "235",
+   "uf": "MA",
+   "km_min": 0,
+   "km_max": 110.5,
+   "segs": 2,
+   "arquivo": "BR-235-MA.json",
+   "b": 489
+  },
+  {
+   "br": "235",
+   "uf": "PA",
+   "km_min": 0,
+   "km_max": 601.9,
+   "segs": 11,
+   "arquivo": "BR-235-PA.json",
+   "b": 4214
+  },
+  {
+   "br": "235",
+   "uf": "PE",
+   "km_min": 0,
+   "km_max": 28.1,
+   "segs": 5,
+   "arquivo": "BR-235-PE.json",
+   "b": 2480
+  },
+  {
+   "br": "235",
+   "uf": "PI",
+   "km_min": 0,
+   "km_max": 440.4,
+   "segs": 12,
+   "arquivo": "BR-235-PI.json",
+   "b": 29427
+  },
+  {
+   "br": "235",
+   "uf": "SE",
+   "km_min": 0,
+   "km_max": 114.4,
+   "segs": 12,
+   "arquivo": "BR-235-SE.json",
+   "b": 14365
+  },
+  {
+   "br": "235",
+   "uf": "TO",
+   "km_min": 0,
+   "km_max": 337,
+   "segs": 16,
+   "arquivo": "BR-235-TO.json",
+   "b": 26364
+  },
+  {
+   "br": "242",
+   "uf": "BA",
+   "km_min": 0,
+   "km_max": 981.4,
+   "segs": 44,
+   "arquivo": "BR-242-BA.json",
+   "b": 69653
+  },
+  {
+   "br": "242",
+   "uf": "MT",
+   "km_min": 0,
+   "km_max": 836.2,
+   "segs": 25,
+   "arquivo": "BR-242-MT.json",
+   "b": 38723
+  },
+  {
+   "br": "242",
+   "uf": "TO",
+   "km_min": 0,
+   "km_max": 580.7,
+   "segs": 31,
+   "arquivo": "BR-242-TO.json",
+   "b": 31759
+  },
+  {
+   "br": "251",
+   "uf": "BA",
+   "km_min": 0,
+   "km_max": 250.6,
+   "segs": 12,
+   "arquivo": "BR-251-BA.json",
+   "b": 55118
+  },
+  {
+   "br": "251",
+   "uf": "DF",
+   "km_min": 0,
+   "km_max": 155.6,
+   "segs": 30,
+   "arquivo": "BR-251-DF.json",
+   "b": 16279
+  },
+  {
+   "br": "251",
+   "uf": "GO",
+   "km_min": 0,
+   "km_max": 463.2,
+   "segs": 31,
+   "arquivo": "BR-251-GO.json",
+   "b": 39228
+  },
+  {
+   "br": "251",
+   "uf": "MG",
+   "km_min": 0,
+   "km_max": 970.1,
+   "segs": 28,
+   "arquivo": "BR-251-MG.json",
+   "b": 116080
+  },
+  {
+   "br": "251",
+   "uf": "MT",
+   "km_min": 0,
+   "km_max": 647.5,
+   "segs": 20,
+   "arquivo": "BR-251-MT.json",
+   "b": 18028
+  },
+  {
+   "br": "259",
+   "uf": "ES",
+   "km_min": 0,
+   "km_max": 106.3,
+   "segs": 8,
+   "arquivo": "BR-259-ES.json",
+   "b": 21982
+  },
+  {
+   "br": "259",
+   "uf": "MG",
+   "km_min": 0,
+   "km_max": 590.4,
+   "segs": 24,
+   "arquivo": "BR-259-MG.json",
+   "b": 133977
+  },
+  {
+   "br": "262",
+   "uf": "ES",
+   "km_min": 0,
+   "km_max": 196.5,
+   "segs": 19,
+   "arquivo": "BR-262-ES.json",
+   "b": 52697
+  },
+  {
+   "br": "262",
+   "uf": "MG",
+   "km_min": 0,
+   "km_max": 996.2,
+   "segs": 66,
+   "arquivo": "BR-262-MG.json",
+   "b": 173062
+  },
+  {
+   "br": "262",
+   "uf": "MS",
+   "km_min": 0,
+   "km_max": 781.6,
+   "segs": 42,
+   "arquivo": "BR-262-MS.json",
+   "b": 42459
+  },
+  {
+   "br": "262",
+   "uf": "SP",
+   "km_min": 0,
+   "km_max": 322.1,
+   "segs": 16,
+   "arquivo": "BR-262-SP.json",
+   "b": 7984
+  },
+  {
+   "br": "265",
+   "uf": "MG",
+   "km_min": 0,
+   "km_max": 659.1,
+   "segs": 42,
+   "arquivo": "BR-265-MG.json",
+   "b": 151275
+  },
+  {
+   "br": "265",
+   "uf": "SP",
+   "km_min": 0,
+   "km_max": 259.2,
+   "segs": 15,
+   "arquivo": "BR-265-SP.json",
+   "b": 6570
+  },
+  {
+   "br": "267",
+   "uf": "MG",
+   "km_min": 0,
+   "km_max": 538.9,
+   "segs": 35,
+   "arquivo": "BR-267-MG.json",
+   "b": 128558
+  },
+  {
+   "br": "267",
+   "uf": "MS",
+   "km_min": 0,
+   "km_max": 691,
+   "segs": 32,
+   "arquivo": "BR-267-MS.json",
+   "b": 37129
+  },
+  {
+   "br": "267",
+   "uf": "SP",
+   "km_min": 0,
+   "km_max": 705.6,
+   "segs": 30,
+   "arquivo": "BR-267-SP.json",
+   "b": 20570
+  },
+  {
+   "br": "272",
+   "uf": "PR",
+   "km_min": 0,
+   "km_max": 570,
+   "segs": 40,
+   "arquivo": "BR-272-PR.json",
+   "b": 53103
+  },
+  {
+   "br": "272",
+   "uf": "SP",
+   "km_min": 0,
+   "km_max": 350.2,
+   "segs": 20,
+   "arquivo": "BR-272-SP.json",
+   "b": 28784
+  },
+  {
+   "br": "277",
+   "uf": "PR",
+   "km_min": 0,
+   "km_max": 734.4,
+   "segs": 63,
+   "arquivo": "BR-277-PR.json",
+   "b": 106926
+  },
+  {
+   "br": "280",
+   "uf": "PR",
+   "km_min": 0,
+   "km_max": 326.1,
+   "segs": 16,
+   "arquivo": "BR-280-PR.json",
+   "b": 51478
+  },
+  {
+   "br": "280",
+   "uf": "SC",
+   "km_min": 0,
+   "km_max": 310,
+   "segs": 26,
+   "arquivo": "BR-280-SC.json",
+   "b": 47829
+  },
+  {
+   "br": "282",
+   "uf": "SC",
+   "km_min": 0,
+   "km_max": 681.4,
+   "segs": 44,
+   "arquivo": "BR-282-SC.json",
+   "b": 144750
+  },
+  {
+   "br": "283",
+   "uf": "SC",
+   "km_min": 0,
+   "km_max": 344,
+   "segs": 26,
+   "arquivo": "BR-283-SC.json",
+   "b": 75637
+  },
+  {
+   "br": "285",
+   "uf": "RS",
+   "km_min": 0,
+   "km_max": 674.5,
+   "segs": 39,
+   "arquivo": "BR-285-RS.json",
+   "b": 79912
+  },
+  {
+   "br": "285",
+   "uf": "SC",
+   "km_min": 0,
+   "km_max": 55.6,
+   "segs": 6,
+   "arquivo": "BR-285-SC.json",
+   "b": 12504
+  },
+  {
+   "br": "287",
+   "uf": "RS",
+   "km_min": 0,
+   "km_max": 534.6,
+   "segs": 37,
+   "arquivo": "BR-287-RS.json",
+   "b": 48995
+  },
+  {
+   "br": "290",
+   "uf": "RS",
+   "km_min": 0,
+   "km_max": 726,
+   "segs": 38,
+   "arquivo": "BR-290-RS.json",
+   "b": 56576
+  },
+  {
+   "br": "293",
+   "uf": "RS",
+   "km_min": 0,
+   "km_max": 532.7,
+   "segs": 22,
+   "arquivo": "BR-293-RS.json",
+   "b": 30041
+  },
+  {
+   "br": "304",
+   "uf": "CE",
+   "km_min": 0,
+   "km_max": 100.8,
+   "segs": 9,
+   "arquivo": "BR-304-CE.json",
+   "b": 3668
+  },
+  {
+   "br": "304",
+   "uf": "RN",
+   "km_min": 0,
+   "km_max": 317.4,
+   "segs": 33,
+   "arquivo": "BR-304-RN.json",
+   "b": 18720
+  },
+  {
+   "br": "307",
+   "uf": "AC",
+   "km_min": 0,
+   "km_max": 209.2,
+   "segs": 12,
+   "arquivo": "BR-307-AC.json",
+   "b": 7167
+  },
+  {
+   "br": "307",
+   "uf": "AM",
+   "km_min": 0,
+   "km_max": 1540.5,
+   "segs": 41,
+   "arquivo": "BR-307-AM.json",
+   "b": 30446
+  },
+  {
+   "br": "308",
+   "uf": "MA",
+   "km_min": 0,
+   "km_max": 313.6,
+   "segs": 13,
+   "arquivo": "BR-308-MA.json",
+   "b": 19617
+  },
+  {
+   "br": "308",
+   "uf": "PA",
+   "km_min": 0,
+   "km_max": 321.2,
+   "segs": 26,
+   "arquivo": "BR-308-PA.json",
+   "b": 23002
+  },
+  {
+   "br": "316",
+   "uf": "AL",
+   "km_min": 0,
+   "km_max": 294.1,
+   "segs": 25,
+   "arquivo": "BR-316-AL.json",
+   "b": 30799
+  },
+  {
+   "br": "316",
+   "uf": "MA",
+   "km_min": 0,
+   "km_max": 621,
+   "segs": 27,
+   "arquivo": "BR-316-MA.json",
+   "b": 31244
+  },
+  {
+   "br": "316",
+   "uf": "PA",
+   "km_min": 0,
+   "km_max": 272.3,
+   "segs": 23,
+   "arquivo": "BR-316-PA.json",
+   "b": 14931
+  },
+  {
+   "br": "316",
+   "uf": "PE",
+   "km_min": 0,
+   "km_max": 437.1,
+   "segs": 19,
+   "arquivo": "BR-316-PE.json",
+   "b": 21325
+  },
+  {
+   "br": "316",
+   "uf": "PI",
+   "km_min": 0,
+   "km_max": 417.8,
+   "segs": 25,
+   "arquivo": "BR-316-PI.json",
+   "b": 31191
+  },
+  {
+   "br": "317",
+   "uf": "AC",
+   "km_min": 0,
+   "km_max": 408.9,
+   "segs": 14,
+   "arquivo": "BR-317-AC.json",
+   "b": 34099
+  },
+  {
+   "br": "317",
+   "uf": "AM",
+   "km_min": 0,
+   "km_max": 526,
+   "segs": 15,
+   "arquivo": "BR-317-AM.json",
+   "b": 19529
+  },
+  {
+   "br": "319",
+   "uf": "AM",
+   "km_min": 0,
+   "km_max": 741,
+   "segs": 35,
+   "arquivo": "BR-319-AM.json",
+   "b": 55906
+  },
+  {
+   "br": "319",
+   "uf": "RO",
+   "km_min": 0,
+   "km_max": 144.9,
+   "segs": 17,
+   "arquivo": "BR-319-RO.json",
+   "b": 8300
+  },
+  {
+   "br": "324",
+   "uf": "BA",
+   "km_min": 0,
+   "km_max": 629.3,
+   "segs": 38,
+   "arquivo": "BR-324-BA.json",
+   "b": 27837
+  },
+  {
+   "br": "324",
+   "uf": "MA",
+   "km_min": 0,
+   "km_max": 107,
+   "segs": 2,
+   "arquivo": "BR-324-MA.json",
+   "b": 17824
+  },
+  {
+   "br": "324",
+   "uf": "PI",
+   "km_min": 0,
+   "km_max": 533.5,
+   "segs": 20,
+   "arquivo": "BR-324-PI.json",
+   "b": 29581
+  },
+  {
+   "br": "330",
+   "uf": "BA",
+   "km_min": 0,
+   "km_max": 859.2,
+   "segs": 35,
+   "arquivo": "BR-330-BA.json",
+   "b": 86653
+  },
+  {
+   "br": "330",
+   "uf": "MA",
+   "km_min": 0,
+   "km_max": 143.6,
+   "segs": 5,
+   "arquivo": "BR-330-MA.json",
+   "b": 11714
+  },
+  {
+   "br": "330",
+   "uf": "PI",
+   "km_min": 0,
+   "km_max": 443.3,
+   "segs": 9,
+   "arquivo": "BR-330-PI.json",
+   "b": 32546
+  },
+  {
+   "br": "342",
+   "uf": "BA",
+   "km_min": 0,
+   "km_max": 61.2,
+   "segs": 2,
+   "arquivo": "BR-342-BA.json",
+   "b": 600
+  },
+  {
+   "br": "342",
+   "uf": "ES",
+   "km_min": 0,
+   "km_max": 233.3,
+   "segs": 12,
+   "arquivo": "BR-342-ES.json",
+   "b": 48185
+  },
+  {
+   "br": "342",
+   "uf": "MG",
+   "km_min": 0,
+   "km_max": 665.9,
+   "segs": 22,
+   "arquivo": "BR-342-MG.json",
+   "b": 165593
+  },
+  {
+   "br": "343",
+   "uf": "PI",
+   "km_min": 0,
+   "km_max": 737.9,
+   "segs": 56,
+   "arquivo": "BR-343-PI.json",
+   "b": 59184
+  },
+  {
+   "br": "349",
+   "uf": "AL",
+   "km_min": 0,
+   "km_max": 136.2,
+   "segs": 11,
+   "arquivo": "BR-349-AL.json",
+   "b": 15267
+  },
+  {
+   "br": "349",
+   "uf": "BA",
+   "km_min": 0,
+   "km_max": 1131.6,
+   "segs": 58,
+   "arquivo": "BR-349-BA.json",
+   "b": 95245
+  },
+  {
+   "br": "349",
+   "uf": "GO",
+   "km_min": 0,
+   "km_max": 22.8,
+   "segs": 1,
+   "arquivo": "BR-349-GO.json",
+   "b": 1417
+  },
+  {
+   "br": "349",
+   "uf": "SE",
+   "km_min": 0,
+   "km_max": 221,
+   "segs": 35,
+   "arquivo": "BR-349-SE.json",
+   "b": 25411
+  },
+  {
+   "br": "352",
+   "uf": "GO",
+   "km_min": 0,
+   "km_max": 315.2,
+   "segs": 21,
+   "arquivo": "BR-352-GO.json",
+   "b": 29294
+  },
+  {
+   "br": "352",
+   "uf": "MG",
+   "km_min": 0,
+   "km_max": 481.7,
+   "segs": 26,
+   "arquivo": "BR-352-MG.json",
+   "b": 97321
+  },
+  {
+   "br": "354",
+   "uf": "GO",
+   "km_min": 0,
+   "km_max": 62,
+   "segs": 1,
+   "arquivo": "BR-354-GO.json",
+   "b": 324
+  },
+  {
+   "br": "354",
+   "uf": "MG",
+   "km_min": 0,
+   "km_max": 776,
+   "segs": 39,
+   "arquivo": "BR-354-MG.json",
+   "b": 153738
+  },
+  {
+   "br": "354",
+   "uf": "RJ",
+   "km_min": 0,
+   "km_max": 26.1,
+   "segs": 1,
+   "arquivo": "BR-354-RJ.json",
+   "b": 12384
+  },
+  {
+   "br": "356",
+   "uf": "MG",
+   "km_min": 0,
+   "km_max": 289.3,
+   "segs": 17,
+   "arquivo": "BR-356-MG.json",
+   "b": 67689
+  },
+  {
+   "br": "356",
+   "uf": "RJ",
+   "km_min": 0,
+   "km_max": 187.3,
+   "segs": 17,
+   "arquivo": "BR-356-RJ.json",
+   "b": 33791
+  },
+  {
+   "br": "359",
+   "uf": "GO",
+   "km_min": 0,
+   "km_max": 112.8,
+   "segs": 2,
+   "arquivo": "BR-359-GO.json",
+   "b": 8306
+  },
+  {
+   "br": "359",
+   "uf": "MS",
+   "km_min": 0,
+   "km_max": 542.8,
+   "segs": 17,
+   "arquivo": "BR-359-MS.json",
+   "b": 26156
+  },
+  {
+   "br": "361",
+   "uf": "PB",
+   "km_min": 0,
+   "km_max": 194.3,
+   "segs": 16,
+   "arquivo": "BR-361-PB.json",
+   "b": 26691
+  },
+  {
+   "br": "361",
+   "uf": "PE",
+   "km_min": 0,
+   "km_max": 67,
+   "segs": 4,
+   "arquivo": "BR-361-PE.json",
+   "b": 1493
+  },
+  {
+   "br": "363",
+   "uf": "PE",
+   "km_min": 0,
+   "km_max": 13.6,
+   "segs": 2,
+   "arquivo": "BR-363-PE.json",
+   "b": 1965
+  },
+  {
+   "br": "364",
+   "uf": "AC",
+   "km_min": 0,
+   "km_max": 887.6,
+   "segs": 33,
+   "arquivo": "BR-364-AC.json",
+   "b": 44521
+  },
+  {
+   "br": "364",
+   "uf": "GO",
+   "km_min": 0,
+   "km_max": 387.5,
+   "segs": 20,
+   "arquivo": "BR-364-GO.json",
+   "b": 33581
+  },
+  {
+   "br": "364",
+   "uf": "MG",
+   "km_min": 0,
+   "km_max": 286.3,
+   "segs": 17,
+   "arquivo": "BR-364-MG.json",
+   "b": 31940
+  },
+  {
+   "br": "364",
+   "uf": "MT",
+   "km_min": 0,
+   "km_max": 1353.2,
+   "segs": 75,
+   "arquivo": "BR-364-MT.json",
+   "b": 80345
+  },
+  {
+   "br": "364",
+   "uf": "RO",
+   "km_min": 0,
+   "km_max": 1091.5,
+   "segs": 58,
+   "arquivo": "BR-364-RO.json",
+   "b": 67120
+  },
+  {
+   "br": "364",
+   "uf": "SP",
+   "km_min": 0,
+   "km_max": 316,
+   "segs": 22,
+   "arquivo": "BR-364-SP.json",
+   "b": 11743
+  },
+  {
+   "br": "365",
+   "uf": "MG",
+   "km_min": 0,
+   "km_max": 868.2,
+   "segs": 38,
+   "arquivo": "BR-365-MG.json",
+   "b": 72344
+  },
+  {
+   "br": "367",
+   "uf": "BA",
+   "km_min": 0,
+   "km_max": 164,
+   "segs": 6,
+   "arquivo": "BR-367-BA.json",
+   "b": 22164
+  },
+  {
+   "br": "367",
+   "uf": "MG",
+   "km_min": 0,
+   "km_max": 648,
+   "segs": 24,
+   "arquivo": "BR-367-MG.json",
+   "b": 119749
+  },
+  {
+   "br": "369",
+   "uf": "MG",
+   "km_min": 0,
+   "km_max": 283.5,
+   "segs": 10,
+   "arquivo": "BR-369-MG.json",
+   "b": 34168
+  },
+  {
+   "br": "369",
+   "uf": "PR",
+   "km_min": 0,
+   "km_max": 509.9,
+   "segs": 57,
+   "arquivo": "BR-369-PR.json",
+   "b": 65441
+  },
+  {
+   "br": "369",
+   "uf": "SP",
+   "km_min": 0,
+   "km_max": 430.7,
+   "segs": 23,
+   "arquivo": "BR-369-SP.json",
+   "b": 24290
+  },
+  {
+   "br": "373",
+   "uf": "PR",
+   "km_min": 0,
+   "km_max": 620,
+   "segs": 29,
+   "arquivo": "BR-373-PR.json",
+   "b": 60712
+  },
+  {
+   "br": "373",
+   "uf": "SP",
+   "km_min": 0,
+   "km_max": 344.1,
+   "segs": 22,
+   "arquivo": "BR-373-SP.json",
+   "b": 44548
+  },
+  {
+   "br": "374",
+   "uf": "SP",
+   "km_min": 0,
+   "km_max": 600.1,
+   "segs": 29,
+   "arquivo": "BR-374-SP.json",
+   "b": 18543
+  },
+  {
+   "br": "376",
+   "uf": "MS",
+   "km_min": 0,
+   "km_max": 235,
+   "segs": 17,
+   "arquivo": "BR-376-MS.json",
+   "b": 11592
+  },
+  {
+   "br": "376",
+   "uf": "PR",
+   "km_min": 0,
+   "km_max": 669,
+   "segs": 63,
+   "arquivo": "BR-376-PR.json",
+   "b": 98507
+  },
+  {
+   "br": "376",
+   "uf": "SC",
+   "km_min": 0,
+   "km_max": 6.2,
+   "segs": 1,
+   "arquivo": "BR-376-SC.json",
+   "b": 1221
+  },
+  {
+   "br": "377",
+   "uf": "RS",
+   "km_min": 0,
+   "km_max": 530,
+   "segs": 19,
+   "arquivo": "BR-377-RS.json",
+   "b": 38845
+  },
+  {
+   "br": "381",
+   "uf": "ES",
+   "km_min": 0,
+   "km_max": 150.8,
+   "segs": 8,
+   "arquivo": "BR-381-ES.json",
+   "b": 35506
+  },
+  {
+   "br": "381",
+   "uf": "MG",
+   "km_min": 0,
+   "km_max": 940.2,
+   "segs": 59,
+   "arquivo": "BR-381-MG.json",
+   "b": 198160
+  },
+  {
+   "br": "381",
+   "uf": "SP",
+   "km_min": 0,
+   "km_max": 95,
+   "segs": 7,
+   "arquivo": "BR-381-SP.json",
+   "b": 16029
+  },
+  {
+   "br": "383",
+   "uf": "MG",
+   "km_min": 0,
+   "km_max": 407.1,
+   "segs": 27,
+   "arquivo": "BR-383-MG.json",
+   "b": 90034
+  },
+  {
+   "br": "383",
+   "uf": "SP",
+   "km_min": 0,
+   "km_max": 174.9,
+   "segs": 11,
+   "arquivo": "BR-383-SP.json",
+   "b": 33209
+  },
+  {
+   "br": "386",
+   "uf": "RS",
+   "km_min": 0,
+   "km_max": 455,
+   "segs": 33,
+   "arquivo": "BR-386-RS.json",
+   "b": 88847
+  },
+  {
+   "br": "386",
+   "uf": "SC",
+   "km_min": 0,
+   "km_max": 76.1,
+   "segs": 4,
+   "arquivo": "BR-386-SC.json",
+   "b": 14776
+  },
+  {
+   "br": "392",
+   "uf": "RS",
+   "km_min": 0,
+   "km_max": 668.8,
+   "segs": 27,
+   "arquivo": "BR-392-RS.json",
+   "b": 70672
+  },
+  {
+   "br": "393",
+   "uf": "ES",
+   "km_min": 0,
+   "km_max": 82.4,
+   "segs": 11,
+   "arquivo": "BR-393-ES.json",
+   "b": 37464
+  },
+  {
+   "br": "393",
+   "uf": "MG",
+   "km_min": 0,
+   "km_max": 48,
+   "segs": 3,
+   "arquivo": "BR-393-MG.json",
+   "b": 13543
+  },
+  {
+   "br": "393",
+   "uf": "RJ",
+   "km_min": 0,
+   "km_max": 298.2,
+   "segs": 27,
+   "arquivo": "BR-393-RJ.json",
+   "b": 61835
+  },
+  {
+   "br": "401",
+   "uf": "RR",
+   "km_min": 0,
+   "km_max": 200,
+   "segs": 16,
+   "arquivo": "BR-401-RR.json",
+   "b": 12636
+  },
+  {
+   "br": "402",
+   "uf": "CE",
+   "km_min": 0,
+   "km_max": 302.7,
+   "segs": 17,
+   "arquivo": "BR-402-CE.json",
+   "b": 17251
+  },
+  {
+   "br": "402",
+   "uf": "MA",
+   "km_min": 0,
+   "km_max": 302.2,
+   "segs": 17,
+   "arquivo": "BR-402-MA.json",
+   "b": 19998
+  },
+  {
+   "br": "402",
+   "uf": "PI",
+   "km_min": 0,
+   "km_max": 99.6,
+   "segs": 5,
+   "arquivo": "BR-402-PI.json",
+   "b": 5687
+  },
+  {
+   "br": "403",
+   "uf": "CE",
+   "km_min": 0,
+   "km_max": 328.3,
+   "segs": 20,
+   "arquivo": "BR-403-CE.json",
+   "b": 22248
+  },
+  {
+   "br": "404",
+   "uf": "CE",
+   "km_min": 0,
+   "km_max": 426.7,
+   "segs": 13,
+   "arquivo": "BR-404-CE.json",
+   "b": 22178
+  },
+  {
+   "br": "404",
+   "uf": "PI",
+   "km_min": 0,
+   "km_max": 83.7,
+   "segs": 6,
+   "arquivo": "BR-404-PI.json",
+   "b": 5865
+  },
+  {
+   "br": "405",
+   "uf": "PB",
+   "km_min": 0,
+   "km_max": 52,
+   "segs": 3,
+   "arquivo": "BR-405-PB.json",
+   "b": 4017
+  },
+  {
+   "br": "405",
+   "uf": "RN",
+   "km_min": 0,
+   "km_max": 195.4,
+   "segs": 19,
+   "arquivo": "BR-405-RN.json",
+   "b": 13423
+  },
+  {
+   "br": "406",
+   "uf": "RN",
+   "km_min": 0,
+   "km_max": 176.3,
+   "segs": 17,
+   "arquivo": "BR-406-RN.json",
+   "b": 8103
+  },
+  {
+   "br": "407",
+   "uf": "BA",
+   "km_min": 0,
+   "km_max": 786.1,
+   "segs": 38,
+   "arquivo": "BR-407-BA.json",
+   "b": 60364
+  },
+  {
+   "br": "407",
+   "uf": "PE",
+   "km_min": 0,
+   "km_max": 130.1,
+   "segs": 7,
+   "arquivo": "BR-407-PE.json",
+   "b": 6814
+  },
+  {
+   "br": "407",
+   "uf": "PI",
+   "km_min": 0,
+   "km_max": 625.3,
+   "segs": 28,
+   "arquivo": "BR-407-PI.json",
+   "b": 33752
+  },
+  {
+   "br": "408",
+   "uf": "PB",
+   "km_min": 0,
+   "km_max": 75.7,
+   "segs": 8,
+   "arquivo": "BR-408-PB.json",
+   "b": 9207
+  },
+  {
+   "br": "408",
+   "uf": "PE",
+   "km_min": 0,
+   "km_max": 97.8,
+   "segs": 11,
+   "arquivo": "BR-408-PE.json",
+   "b": 16102
+  },
+  {
+   "br": "409",
+   "uf": "AC",
+   "km_min": 0,
+   "km_max": 152,
+   "segs": 3,
+   "arquivo": "BR-409-AC.json",
+   "b": 622
+  },
+  {
+   "br": "410",
+   "uf": "BA",
+   "km_min": 0,
+   "km_max": 35.8,
+   "segs": 2,
+   "arquivo": "BR-410-BA.json",
+   "b": 2244
+  },
+  {
+   "br": "411",
+   "uf": "AM",
+   "km_min": 0,
+   "km_max": 85,
+   "segs": 1,
+   "arquivo": "BR-411-AM.json",
+   "b": 273
+  },
+  {
+   "br": "412",
+   "uf": "PB",
+   "km_min": 0,
+   "km_max": 145.7,
+   "segs": 7,
+   "arquivo": "BR-412-PB.json",
+   "b": 10941
+  },
+  {
+   "br": "413",
+   "uf": "AM",
+   "km_min": 0,
+   "km_max": 40,
+   "segs": 1,
+   "arquivo": "BR-413-AM.json",
+   "b": 300
+  },
+  {
+   "br": "414",
+   "uf": "GO",
+   "km_min": 0,
+   "km_max": 439.6,
+   "segs": 18,
+   "arquivo": "BR-414-GO.json",
+   "b": 37208
+  },
+  {
+   "br": "415",
+   "uf": "BA",
+   "km_min": 0,
+   "km_max": 215.1,
+   "segs": 17,
+   "arquivo": "BR-415-BA.json",
+   "b": 15206
+  },
+  {
+   "br": "416",
+   "uf": "AL",
+   "km_min": 0,
+   "km_max": 49.4,
+   "segs": 5,
+   "arquivo": "BR-416-AL.json",
+   "b": 9358
+  },
+  {
+   "br": "417",
+   "uf": "PA",
+   "km_min": 0,
+   "km_max": 235,
+   "segs": 5,
+   "arquivo": "BR-417-PA.json",
+   "b": 959
+  },
+  {
+   "br": "418",
+   "uf": "BA",
+   "km_min": 0,
+   "km_max": 123.9,
+   "segs": 8,
+   "arquivo": "BR-418-BA.json",
+   "b": 9386
+  },
+  {
+   "br": "418",
+   "uf": "MG",
+   "km_min": 0,
+   "km_max": 178.7,
+   "segs": 7,
+   "arquivo": "BR-418-MG.json",
+   "b": 37775
+  },
+  {
+   "br": "419",
+   "uf": "MS",
+   "km_min": 0,
+   "km_max": 386.6,
+   "segs": 17,
+   "arquivo": "BR-419-MS.json",
+   "b": 19337
+  },
+  {
+   "br": "420",
+   "uf": "BA",
+   "km_min": 0,
+   "km_max": 356.1,
+   "segs": 34,
+   "arquivo": "BR-420-BA.json",
+   "b": 55155
+  },
+  {
+   "br": "421",
+   "uf": "RO",
+   "km_min": 0,
+   "km_max": 296.1,
+   "segs": 15,
+   "arquivo": "BR-421-RO.json",
+   "b": 18283
+  },
+  {
+   "br": "422",
+   "uf": "PA",
+   "km_min": 0,
+   "km_max": 329.8,
+   "segs": 7,
+   "arquivo": "BR-422-PA.json",
+   "b": 30785
+  },
+  {
+   "br": "423",
+   "uf": "AL",
+   "km_min": 0,
+   "km_max": 105.6,
+   "segs": 6,
+   "arquivo": "BR-423-AL.json",
+   "b": 3587
+  },
+  {
+   "br": "423",
+   "uf": "BA",
+   "km_min": 0,
+   "km_max": 254.4,
+   "segs": 7,
+   "arquivo": "BR-423-BA.json",
+   "b": 1694
+  },
+  {
+   "br": "423",
+   "uf": "PE",
+   "km_min": 0,
+   "km_max": 195.7,
+   "segs": 11,
+   "arquivo": "BR-423-PE.json",
+   "b": 13423
+  },
+  {
+   "br": "424",
+   "uf": "AL",
+   "km_min": 0,
+   "km_max": 120.7,
+   "segs": 16,
+   "arquivo": "BR-424-AL.json",
+   "b": 15908
+  },
+  {
+   "br": "424",
+   "uf": "PE",
+   "km_min": 0,
+   "km_max": 141.4,
+   "segs": 9,
+   "arquivo": "BR-424-PE.json",
+   "b": 18305
+  },
+  {
+   "br": "425",
+   "uf": "RO",
+   "km_min": 0,
+   "km_max": 129.8,
+   "segs": 9,
+   "arquivo": "BR-425-RO.json",
+   "b": 6880
+  },
+  {
+   "br": "426",
+   "uf": "PB",
+   "km_min": 0,
+   "km_max": 156.6,
+   "segs": 9,
+   "arquivo": "BR-426-PB.json",
+   "b": 31060
+  },
+  {
+   "br": "426",
+   "uf": "PE",
+   "km_min": 0,
+   "km_max": 41.1,
+   "segs": 2,
+   "arquivo": "BR-426-PE.json",
+   "b": 3971
+  },
+  {
+   "br": "427",
+   "uf": "PB",
+   "km_min": 0,
+   "km_max": 37.9,
+   "segs": 3,
+   "arquivo": "BR-427-PB.json",
+   "b": 3181
+  },
+  {
+   "br": "427",
+   "uf": "RN",
+   "km_min": 0,
+   "km_max": 164.7,
+   "segs": 16,
+   "arquivo": "BR-427-RN.json",
+   "b": 21790
+  },
+  {
+   "br": "428",
+   "uf": "PE",
+   "km_min": 0,
+   "km_max": 197,
+   "segs": 6,
+   "arquivo": "BR-428-PE.json",
+   "b": 7663
+  },
+  {
+   "br": "429",
+   "uf": "RO",
+   "km_min": 0,
+   "km_max": 339.1,
+   "segs": 12,
+   "arquivo": "BR-429-RO.json",
+   "b": 30343
+  },
+  {
+   "br": "430",
+   "uf": "BA",
+   "km_min": 0,
+   "km_max": 425.9,
+   "segs": 15,
+   "arquivo": "BR-430-BA.json",
+   "b": 19639
+  },
+  {
+   "br": "431",
+   "uf": "RR",
+   "km_min": 0,
+   "km_max": 125,
+   "segs": 2,
+   "arquivo": "BR-431-RR.json",
+   "b": 593
+  },
+  {
+   "br": "432",
+   "uf": "RR",
+   "km_min": 0,
+   "km_max": 212.4,
+   "segs": 13,
+   "arquivo": "BR-432-RR.json",
+   "b": 16866
+  },
+  {
+   "br": "433",
+   "uf": "RR",
+   "km_min": 0,
+   "km_max": 178.8,
+   "segs": 7,
+   "arquivo": "BR-433-RR.json",
+   "b": 16119
+  },
+  {
+   "br": "434",
+   "uf": "CE",
+   "km_min": 0,
+   "km_max": 38,
+   "segs": 1,
+   "arquivo": "BR-434-CE.json",
+   "b": 302
+  },
+  {
+   "br": "434",
+   "uf": "PB",
+   "km_min": 0,
+   "km_max": 34.4,
+   "segs": 4,
+   "arquivo": "BR-434-PB.json",
+   "b": 10214
+  },
+  {
+   "br": "435",
+   "uf": "RO",
+   "km_min": 0,
+   "km_max": 160.9,
+   "segs": 7,
+   "arquivo": "BR-435-RO.json",
+   "b": 11718
+  },
+  {
+   "br": "436",
+   "uf": "MS",
+   "km_min": 0,
+   "km_max": 18.1,
+   "segs": 2,
+   "arquivo": "BR-436-MS.json",
+   "b": 1137
+  },
+  {
+   "br": "437",
+   "uf": "CE",
+   "km_min": 0,
+   "km_max": 48.5,
+   "segs": 1,
+   "arquivo": "BR-437-CE.json",
+   "b": 5259
+  },
+  {
+   "br": "437",
+   "uf": "RN",
+   "km_min": 0,
+   "km_max": 32,
+   "segs": 1,
+   "arquivo": "BR-437-RN.json",
+   "b": 4306
+  },
+  {
+   "br": "438",
+   "uf": "RS",
+   "km_min": 0,
+   "km_max": 36,
+   "segs": 1,
+   "arquivo": "BR-438-RS.json",
+   "b": 266
+  },
+  {
+   "br": "438",
+   "uf": "SC",
+   "km_min": 0,
+   "km_max": 161,
+   "segs": 3,
+   "arquivo": "BR-438-SC.json",
+   "b": 602
+  },
+  {
+   "br": "439",
+   "uf": "BA",
+   "km_min": 0,
+   "km_max": 20,
+   "segs": 2,
+   "arquivo": "BR-439-BA.json",
+   "b": 4511
+  },
+  {
+   "br": "439",
+   "uf": "ES",
+   "km_min": 0,
+   "km_max": 42.2,
+   "segs": 3,
+   "arquivo": "BR-439-ES.json",
+   "b": 7233
+  },
+  {
+   "br": "439",
+   "uf": "MG",
+   "km_min": 0,
+   "km_max": 16,
+   "segs": 1,
+   "arquivo": "BR-439-MG.json",
+   "b": 3993
+  },
+  {
+   "br": "440",
+   "uf": "MG",
+   "km_min": 0,
+   "km_max": 9,
+   "segs": 4,
+   "arquivo": "BR-440-MG.json",
+   "b": 3180
+  },
+  {
+   "br": "441",
+   "uf": "PA",
+   "km_min": 0,
+   "km_max": 100,
+   "segs": 1,
+   "arquivo": "BR-441-PA.json",
+   "b": 243
+  },
+  {
+   "br": "441",
+   "uf": "TO",
+   "km_min": 0,
+   "km_max": 200,
+   "segs": 1,
+   "arquivo": "BR-441-TO.json",
+   "b": 326
+  },
+  {
+   "br": "447",
+   "uf": "ES",
+   "km_min": 0,
+   "km_max": 16.3,
+   "segs": 6,
+   "arquivo": "BR-447-ES.json",
+   "b": 4405
+  },
+  {
+   "br": "448",
+   "uf": "RS",
+   "km_min": 0,
+   "km_max": 22.3,
+   "segs": 4,
+   "arquivo": "BR-448-RS.json",
+   "b": 3358
+  },
+  {
+   "br": "450",
+   "uf": "DF",
+   "km_min": 0,
+   "km_max": 36.7,
+   "segs": 13,
+   "arquivo": "BR-450-DF.json",
+   "b": 3931
+  },
+  {
+   "br": "451",
+   "uf": "MG",
+   "km_min": 0,
+   "km_max": 434.5,
+   "segs": 15,
+   "arquivo": "BR-451-MG.json",
+   "b": 88663
+  },
+  {
+   "br": "452",
+   "uf": "GO",
+   "km_min": 0,
+   "km_max": 203.5,
+   "segs": 13,
+   "arquivo": "BR-452-GO.json",
+   "b": 12139
+  },
+  {
+   "br": "452",
+   "uf": "MG",
+   "km_min": 0,
+   "km_max": 307.9,
+   "segs": 13,
+   "arquivo": "BR-452-MG.json",
+   "b": 23207
+  },
+  {
+   "br": "453",
+   "uf": "RS",
+   "km_min": 0,
+   "km_max": 309.3,
+   "segs": 25,
+   "arquivo": "BR-453-RS.json",
+   "b": 32527
+  },
+  {
+   "br": "454",
+   "uf": "MS",
+   "km_min": 0,
+   "km_max": 70.3,
+   "segs": 2,
+   "arquivo": "BR-454-MS.json",
+   "b": 1597
+  },
+  {
+   "br": "455",
+   "uf": "MG",
+   "km_min": 0,
+   "km_max": 166,
+   "segs": 9,
+   "arquivo": "BR-455-MG.json",
+   "b": 16745
+  },
+  {
+   "br": "456",
+   "uf": "SP",
+   "km_min": 0,
+   "km_max": 218.2,
+   "segs": 9,
+   "arquivo": "BR-456-SP.json",
+   "b": 7646
+  },
+  {
+   "br": "457",
+   "uf": "GO",
+   "km_min": 0,
+   "km_max": 184.5,
+   "segs": 9,
+   "arquivo": "BR-457-GO.json",
+   "b": 20202
+  },
+  {
+   "br": "458",
+   "uf": "MG",
+   "km_min": 0,
+   "km_max": 151.2,
+   "segs": 6,
+   "arquivo": "BR-458-MG.json",
+   "b": 62974
+  },
+  {
+   "br": "459",
+   "uf": "MG",
+   "km_min": 0,
+   "km_max": 207.8,
+   "segs": 4,
+   "arquivo": "BR-459-MG.json",
+   "b": 57250
+  },
+  {
+   "br": "459",
+   "uf": "RJ",
+   "km_min": 0,
+   "km_max": 68.5,
+   "segs": 3,
+   "arquivo": "BR-459-RJ.json",
+   "b": 16464
+  },
+  {
+   "br": "459",
+   "uf": "SP",
+   "km_min": 0,
+   "km_max": 116.4,
+   "segs": 6,
+   "arquivo": "BR-459-SP.json",
+   "b": 23102
+  },
+  {
+   "br": "460",
+   "uf": "MG",
+   "km_min": 0,
+   "km_max": 79.3,
+   "segs": 4,
+   "arquivo": "BR-460-MG.json",
+   "b": 19030
+  },
+  {
+   "br": "461",
+   "uf": "MG",
+   "km_min": 0,
+   "km_max": 108.3,
+   "segs": 6,
+   "arquivo": "BR-461-MG.json",
+   "b": 6050
+  },
+  {
+   "br": "462",
+   "uf": "MG",
+   "km_min": 0,
+   "km_max": 97,
+   "segs": 5,
+   "arquivo": "BR-462-MG.json",
+   "b": 10448
+  },
+  {
+   "br": "463",
+   "uf": "MS",
+   "km_min": 0,
+   "km_max": 112.5,
+   "segs": 8,
+   "arquivo": "BR-463-MS.json",
+   "b": 5987
+  },
+  {
+   "br": "464",
+   "uf": "MG",
+   "km_min": 0,
+   "km_max": 490.4,
+   "segs": 16,
+   "arquivo": "BR-464-MG.json",
+   "b": 71294
+  },
+  {
+   "br": "465",
+   "uf": "RJ",
+   "km_min": 0,
+   "km_max": 32.1,
+   "segs": 7,
+   "arquivo": "BR-465-RJ.json",
+   "b": 4234
+  },
+  {
+   "br": "466",
+   "uf": "PR",
+   "km_min": 0,
+   "km_max": 436.4,
+   "segs": 29,
+   "arquivo": "BR-466-PR.json",
+   "b": 44831
+  },
+  {
+   "br": "467",
+   "uf": "PR",
+   "km_min": 0,
+   "km_max": 117.3,
+   "segs": 10,
+   "arquivo": "BR-467-PR.json",
+   "b": 15257
+  },
+  {
+   "br": "468",
+   "uf": "RS",
+   "km_min": 0,
+   "km_max": 142.2,
+   "segs": 9,
+   "arquivo": "BR-468-RS.json",
+   "b": 25523
+  },
+  {
+   "br": "469",
+   "uf": "PR",
+   "km_min": 0,
+   "km_max": 30.6,
+   "segs": 4,
+   "arquivo": "BR-469-PR.json",
+   "b": 4617
+  },
+  {
+   "br": "470",
+   "uf": "RS",
+   "km_min": 0,
+   "km_max": 364.7,
+   "segs": 42,
+   "arquivo": "BR-470-RS.json",
+   "b": 85819
+  },
+  {
+   "br": "470",
+   "uf": "SC",
+   "km_min": 0,
+   "km_max": 356.6,
+   "segs": 24,
+   "arquivo": "BR-470-SC.json",
+   "b": 64560
+  },
+  {
+   "br": "471",
+   "uf": "RS",
+   "km_min": 0,
+   "km_max": 679.9,
+   "segs": 24,
+   "arquivo": "BR-471-RS.json",
+   "b": 57225
+  },
+  {
+   "br": "472",
+   "uf": "RS",
+   "km_min": 0,
+   "km_max": 656.6,
+   "segs": 30,
+   "arquivo": "BR-472-RS.json",
+   "b": 57460
+  },
+  {
+   "br": "473",
+   "uf": "RS",
+   "km_min": 0,
+   "km_max": 391,
+   "segs": 17,
+   "arquivo": "BR-473-RS.json",
+   "b": 20555
+  },
+  {
+   "br": "474",
+   "uf": "MG",
+   "km_min": 0,
+   "km_max": 160.5,
+   "segs": 12,
+   "arquivo": "BR-474-MG.json",
+   "b": 45100
+  },
+  {
+   "br": "475",
+   "uf": "SC",
+   "km_min": 0,
+   "km_max": 198.8,
+   "segs": 11,
+   "arquivo": "BR-475-SC.json",
+   "b": 45758
+  },
+  {
+   "br": "476",
+   "uf": "PR",
+   "km_min": 0,
+   "km_max": 366,
+   "segs": 31,
+   "arquivo": "BR-476-PR.json",
+   "b": 82226
+  },
+  {
+   "br": "476",
+   "uf": "SP",
+   "km_min": 0,
+   "km_max": 33.8,
+   "segs": 1,
+   "arquivo": "BR-476-SP.json",
+   "b": 6884
+  },
+  {
+   "br": "477",
+   "uf": "SC",
+   "km_min": 0,
+   "km_max": 210,
+   "segs": 15,
+   "arquivo": "BR-477-SC.json",
+   "b": 54799
+  },
+  {
+   "br": "478",
+   "uf": "SP",
+   "km_min": 0,
+   "km_max": 333,
+   "segs": 20,
+   "arquivo": "BR-478-SP.json",
+   "b": 35982
+  },
+  {
+   "br": "479",
+   "uf": "DF",
+   "km_min": 0,
+   "km_max": 53.1,
+   "segs": 16,
+   "arquivo": "BR-479-DF.json",
+   "b": 5706
+  },
+  {
+   "br": "479",
+   "uf": "GO",
+   "km_min": 0,
+   "km_max": 65.8,
+   "segs": 2,
+   "arquivo": "BR-479-GO.json",
+   "b": 2632
+  },
+  {
+   "br": "479",
+   "uf": "MG",
+   "km_min": 0,
+   "km_max": 350.9,
+   "segs": 9,
+   "arquivo": "BR-479-MG.json",
+   "b": 25143
+  },
+  {
+   "br": "480",
+   "uf": "PR",
+   "km_min": 0,
+   "km_max": 21.5,
+   "segs": 3,
+   "arquivo": "BR-480-PR.json",
+   "b": 3733
+  },
+  {
+   "br": "480",
+   "uf": "RS",
+   "km_min": 0,
+   "km_max": 76.2,
+   "segs": 10,
+   "arquivo": "BR-480-RS.json",
+   "b": 16481
+  },
+  {
+   "br": "480",
+   "uf": "SC",
+   "km_min": 0,
+   "km_max": 161.1,
+   "segs": 13,
+   "arquivo": "BR-480-SC.json",
+   "b": 28388
+  },
+  {
+   "br": "481",
+   "uf": "RS",
+   "km_min": 0,
+   "km_max": 169.3,
+   "segs": 10,
+   "arquivo": "BR-481-RS.json",
+   "b": 29819
+  },
+  {
+   "br": "482",
+   "uf": "ES",
+   "km_min": 0,
+   "km_max": 136,
+   "segs": 15,
+   "arquivo": "BR-482-ES.json",
+   "b": 32232
+  },
+  {
+   "br": "482",
+   "uf": "MG",
+   "km_min": 0,
+   "km_max": 280.3,
+   "segs": 13,
+   "arquivo": "BR-482-MG.json",
+   "b": 60536
+  },
+  {
+   "br": "483",
+   "uf": "GO",
+   "km_min": 0,
+   "km_max": 285.2,
+   "segs": 17,
+   "arquivo": "BR-483-GO.json",
+   "b": 18054
+  },
+  {
+   "br": "483",
+   "uf": "MS",
+   "km_min": 0,
+   "km_max": 49.7,
+   "segs": 2,
+   "arquivo": "BR-483-MS.json",
+   "b": 1502
+  },
+  {
+   "br": "484",
+   "uf": "ES",
+   "km_min": 0,
+   "km_max": 302.5,
+   "segs": 20,
+   "arquivo": "BR-484-ES.json",
+   "b": 65576
+  },
+  {
+   "br": "484",
+   "uf": "RJ",
+   "km_min": 0,
+   "km_max": 36.8,
+   "segs": 3,
+   "arquivo": "BR-484-RJ.json",
+   "b": 6542
+  },
+  {
+   "br": "485",
+   "uf": "MG",
+   "km_min": 0,
+   "km_max": 9.2,
+   "segs": 1,
+   "arquivo": "BR-485-MG.json",
+   "b": 4011
+  },
+  {
+   "br": "485",
+   "uf": "RJ",
+   "km_min": 0,
+   "km_max": 37.9,
+   "segs": 5,
+   "arquivo": "BR-485-RJ.json",
+   "b": 11462
+  },
+  {
+   "br": "486",
+   "uf": "SC",
+   "km_min": 0,
+   "km_max": 167.1,
+   "segs": 12,
+   "arquivo": "BR-486-SC.json",
+   "b": 43274
+  },
+  {
+   "br": "487",
+   "uf": "MS",
+   "km_min": 0,
+   "km_max": 47.5,
+   "segs": 3,
+   "arquivo": "BR-487-MS.json",
+   "b": 2349
+  },
+  {
+   "br": "487",
+   "uf": "PR",
+   "km_min": 0,
+   "km_max": 531,
+   "segs": 40,
+   "arquivo": "BR-487-PR.json",
+   "b": 108966
+  },
+  {
+   "br": "488",
+   "uf": "SP",
+   "km_min": 0,
+   "km_max": 6,
+   "segs": 6,
+   "arquivo": "BR-488-SP.json",
+   "b": 2868
+  },
+  {
+   "br": "489",
+   "uf": "BA",
+   "km_min": 0,
+   "km_max": 51.5,
+   "segs": 1,
+   "arquivo": "BR-489-BA.json",
+   "b": 3397
+  },
+  {
+   "br": "490",
+   "uf": "GO",
+   "km_min": 0,
+   "km_max": 175.5,
+   "segs": 16,
+   "arquivo": "BR-490-GO.json",
+   "b": 16942
+  },
+  {
+   "br": "491",
+   "uf": "MG",
+   "km_min": 0,
+   "km_max": 255.2,
+   "segs": 15,
+   "arquivo": "BR-491-MG.json",
+   "b": 45922
+  },
+  {
+   "br": "492",
+   "uf": "RJ",
+   "km_min": 0,
+   "km_max": 390.3,
+   "segs": 35,
+   "arquivo": "BR-492-RJ.json",
+   "b": 97651
+  },
+  {
+   "br": "493",
+   "uf": "RJ",
+   "km_min": 0,
+   "km_max": 123.7,
+   "segs": 13,
+   "arquivo": "BR-493-RJ.json",
+   "b": 10427
+  },
+  {
+   "br": "494",
+   "uf": "MG",
+   "km_min": 0,
+   "km_max": 389.5,
+   "segs": 17,
+   "arquivo": "BR-494-MG.json",
+   "b": 78229
+  },
+  {
+   "br": "494",
+   "uf": "RJ",
+   "km_min": 0,
+   "km_max": 136.6,
+   "segs": 12,
+   "arquivo": "BR-494-RJ.json",
+   "b": 36447
+  },
+  {
+   "br": "495",
+   "uf": "RJ",
+   "km_min": 0,
+   "km_max": 34.5,
+   "segs": 4,
+   "arquivo": "BR-495-RJ.json",
+   "b": 17983
+  },
+  {
+   "br": "496",
+   "uf": "MG",
+   "km_min": 0,
+   "km_max": 135.8,
+   "segs": 3,
+   "arquivo": "BR-496-MG.json",
+   "b": 9687
+  },
+  {
+   "br": "497",
+   "uf": "MG",
+   "km_min": 0,
+   "km_max": 340.5,
+   "segs": 14,
+   "arquivo": "BR-497-MG.json",
+   "b": 24197
+  },
+  {
+   "br": "497",
+   "uf": "MS",
+   "km_min": 0,
+   "km_max": 20,
+   "segs": 2,
+   "arquivo": "BR-497-MS.json",
+   "b": 1345
+  },
+  {
+   "br": "498",
+   "uf": "BA",
+   "km_min": 0,
+   "km_max": 14.2,
+   "segs": 1,
+   "arquivo": "BR-498-BA.json",
+   "b": 4359
+  },
+  {
+   "br": "499",
+   "uf": "MG",
+   "km_min": 0,
+   "km_max": 18.3,
+   "segs": 2,
+   "arquivo": "BR-499-MG.json",
+   "b": 5002
+  }
+ ]
+}
