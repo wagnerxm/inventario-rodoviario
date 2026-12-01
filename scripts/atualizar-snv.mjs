@@ -1,21 +1,36 @@
-/* Gera a base própria do SNV do app (data/snv/) a partir do GeoServer público do DNIT (INDE).
+/* Gera a base própria do SNV do app (data/snv/) a partir dos arquivos públicos do DNIT.
+
+   Fonte: pasta "SNV Bases Geométricas (2013-Atual) (SHP)" do link "Acervo PNV e SNV (Download de Arquivos)"
+   publicado em https://www.gov.br/dnit/pt-br/assuntos/atlas-e-mapas/pnv-e-snv (nuvem do DNIT, acesso aberto).
+   O GeoServer da INDE (WFS) fica como segunda opção: em 2026-12 ele recusava conexões do GitHub.
 
    Uso:
-     node scripts/atualizar-snv.mjs                      baixa a camada mais nova do SNV
+     node scripts/atualizar-snv.mjs                      baixa o shapefile mais novo do SNV
      FORCAR=1 node scripts/atualizar-snv.mjs             refaz mesmo se a versão já estiver na base
+     FONTE=wfs node scripts/atualizar-snv.mjs            usa o GeoServer da INDE
+     node scripts/atualizar-snv.mjs --zip 202610A.zip    processa um ZIP já baixado
      node scripts/atualizar-snv.mjs --geojson arq.json --versao 202610a   processa um GeoJSON local (teste)
 
    Saída:
      data/snv/index.json        versão, data e lista de rodovias (BR/UF, km mínimo e máximo, arquivo)
      data/snv/BR-xxx-UF.json    segmentos do trecho principal (código, km, locais de início e fim, superfície)
                                 e o eixo (lat, lon, km) para tirar o km do GPS */
-import { writeFileSync, mkdirSync, readFileSync, existsSync, readdirSync, rmSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { writeFileSync, mkdirSync, readFileSync, existsSync, readdirSync, rmSync, statSync, createWriteStream } from 'node:fs';
+import { join, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
+import { Readable } from 'node:stream';
+import { pipeline } from 'node:stream/promises';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SAIDA = join(RAIZ, 'data', 'snv');
+const TMP = join(RAIZ, '.tmp-snv');
 const WFS = 'https://geoservicos.inde.gov.br/geoserver/DNIT/wfs';
+const NUVEM = 'https://servicos.dnit.gov.br/dnitcloud/public.php/webdav';
+const LINK_PUBLICO = process.env.DNIT_LINK || 'oTpPRmYs5AAdiNr'; // "Acervo PNV e SNV", link aberto da página do DNIT
+const PASTA_SHP = 'SNV Bases Geométricas (2013-Atual) (SHP)';
+const AUTH_NUVEM = 'Basic ' + Buffer.from(LINK_PUBLICO + ':').toString('base64');
+const caminhoNuvem = p => NUVEM + '/' + p.split('/').map(encodeURIComponent).join('/');
 const TOL_M = 3;          // simplificação do traçado (m); o km de cada ponto mantido não muda
 const POR_PAGINA = 1000;
 
@@ -57,6 +72,101 @@ async function baixarFeicoes(camada) {
     if (j.features.length < POR_PAGINA) break;
   }
   return feats;
+}
+
+/* ---------- nuvem do DNIT: shapefile ---------- */
+async function tentar(fn, rotulo, tentativas = 6) {
+  let ult;
+  for (let i = 1; i <= tentativas; i++) {
+    try { return await fn(); } catch (e) {
+      ult = e;
+      const espera = Math.min(60000, 5000 * 2 ** (i - 1));
+      console.log(`  ${rotulo}: tentativa ${i}/${tentativas} falhou (${e.cause?.code || e.message})`);
+      if (i < tentativas) await new Promise(r => setTimeout(r, espera));
+    }
+  }
+  throw new Error(`${rotulo} falhou: ${ult?.message}`);
+}
+async function zipMaisNovo() {
+  return tentar(async () => {
+    const r = await fetch(caminhoNuvem(PASTA_SHP) + '/', { method: 'PROPFIND', headers: { Authorization: AUTH_NUVEM, Depth: '1' }, signal: AbortSignal.timeout(120000) });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const zips = [...(await r.text()).matchAll(/<d:href>([^<]+)<\/d:href>/g)]
+      .map(m => decodeURIComponent(m[1]).split('/').pop()).filter(f => /^\d{6}\w*\.zip$/i.test(f)).sort();
+    if (!zips.length) throw new Error('nenhum ZIP na pasta do SNV');
+    return zips[zips.length - 1];
+  }, 'Listar a pasta do SNV');
+}
+async function baixarZip(nome, destino) {
+  await tentar(async () => {
+    const r = await fetch(caminhoNuvem(`${PASTA_SHP}/${nome}`), { headers: { Authorization: AUTH_NUVEM }, signal: AbortSignal.timeout(1800000) });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    await pipeline(Readable.fromWeb(r.body), createWriteStream(destino));
+  }, 'Baixar ' + nome, 4);
+  console.log(`  ${nome}: ${(statSync(destino).size / 1048576).toFixed(1)} MB`);
+}
+function arquivos(dir) {
+  return readdirSync(dir).flatMap(f => { const p = join(dir, f); return statSync(p).isDirectory() ? arquivos(p) : [p]; });
+}
+function lerDbf(buf, codificacao) {
+  const v = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+  const n = v.getUint32(4, true), cab = v.getUint16(8, true), tam = v.getUint16(10, true);
+  const dec = new TextDecoder(codificacao);
+  const campos = [];
+  for (let o = 32; o < cab - 1 && buf[o] !== 0x0d; o += 32)
+    campos.push({ nome: dec.decode(buf.subarray(o, o + 11)).replace(/\0.*$/s, '').trim().toLowerCase(), tipo: String.fromCharCode(buf[o + 11]), len: buf[o + 16] });
+  const regs = [];
+  for (let i = 0; i < n; i++) {
+    const base = cab + i * tam;
+    if (buf[base] === 0x2a) { regs.push(null); continue; } // registro apagado
+    let o = base + 1; const r = {};
+    for (const c of campos) {
+      const t = dec.decode(buf.subarray(o, o + c.len)).trim();
+      r[c.nome] = c.tipo === 'N' || c.tipo === 'F' ? (t === '' ? null : Number(t)) : t;
+      o += c.len;
+    }
+    regs.push(r);
+  }
+  return regs;
+}
+function lerShp(buf) {
+  const v = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+  const geos = [];
+  let o = 100;
+  while (o + 8 <= buf.length) {
+    const len = v.getInt32(o + 4, false) * 2, r = o + 8;
+    const tipo = len >= 4 ? v.getInt32(r, true) : 0;
+    if (tipo === 3 || tipo === 13 || tipo === 23) { // polilinha (com ou sem Z/M)
+      const np = v.getInt32(r + 36, true), npt = v.getInt32(r + 40, true), pts = r + 44 + np * 4;
+      const ini = []; for (let k = 0; k < np; k++) ini.push(v.getInt32(r + 44 + k * 4, true));
+      const partes = ini.map((a, k) => {
+        const b = k + 1 < np ? ini[k + 1] : npt, c = [];
+        for (let j = a; j < b; j++) c.push([v.getFloat64(pts + j * 16, true), v.getFloat64(pts + j * 16 + 8, true)]);
+        return c;
+      });
+      geos.push({ type: 'MultiLineString', coordinates: partes });
+    } else geos.push(null);
+    o = r + len;
+  }
+  return geos;
+}
+function shapefileParaFeicoes(zip) {
+  rmSync(TMP, { recursive: true, force: true }); mkdirSync(TMP, { recursive: true });
+  try { execFileSync('unzip', ['-o', '-q', zip, '-d', TMP]); } // Linux (GitHub)
+  catch { execFileSync('tar', ['-xf', zip, '-C', TMP]); }     // Windows: o tar do sistema abre ZIP
+  const tudo = arquivos(TMP);
+  const shp = tudo.find(f => /\.shp$/i.test(f));
+  if (!shp) throw new Error('o ZIP não tem .shp: ' + tudo.map(f => basename(f)).join(', '));
+  const irmao = ext => tudo.find(f => f.toLowerCase() === shp.slice(0, -4).toLowerCase() + ext);
+  const prj = irmao('.prj') ? readFileSync(irmao('.prj'), 'utf8') : '';
+  if (/PROJCS/i.test(prj)) throw new Error('o shapefile está em coordenadas projetadas (UTM); é preciso converter: ' + prj.slice(0, 80));
+  const cpg = irmao('.cpg') ? readFileSync(irmao('.cpg'), 'utf8').trim() : '';
+  const dbfBuf = readFileSync(irmao('.dbf'));
+  let regs = lerDbf(dbfBuf, /1252|latin/i.test(cpg) ? 'windows-1252' : 'utf-8');
+  if (!/1252|latin/i.test(cpg) && JSON.stringify(regs.slice(0, 500)).includes('�')) regs = lerDbf(dbfBuf, 'windows-1252');
+  const geos = lerShp(readFileSync(shp));
+  console.log(`  ${basename(shp)}: ${regs.length} registros, ${geos.length} geometrias, codificação ${cpg || 'detectada'}`);
+  return regs.map((p, i) => p && { type: 'Feature', properties: p, geometry: geos[i] }).filter(Boolean);
 }
 
 /* O nome das colunas do SNV muda pouco entre versões, mas muda: tenta os nomes conhecidos e registra qual usou. */
@@ -147,21 +257,35 @@ function montarRodovia(segs, br, uf, snv) {
 async function main() {
   mkdirSync(SAIDA, { recursive: true });
   let feats, snv, camada;
-  const local = arg('--geojson');
+  const idxPath = join(SAIDA, 'index.json');
+  const jaTem = v => existsSync(idxPath) && JSON.parse(readFileSync(idxPath, 'utf8')).snv === v && process.env.FORCAR !== '1';
+  const local = arg('--geojson'), zipLocal = arg('--zip');
   if (local) {
     feats = JSON.parse(readFileSync(local, 'utf8')).features;
     snv = (arg('--versao') || 'teste').toLowerCase(); camada = 'arquivo local';
-  } else {
-    console.log('Procurando a camada mais nova do SNV no GeoServer do DNIT…');
+  } else if (zipLocal) {
+    snv = (arg('--versao') || basename(zipLocal).replace(/\.zip$/i, '')).toLowerCase(); camada = basename(zipLocal);
+    feats = shapefileParaFeicoes(zipLocal);
+  } else if (process.env.FONTE === 'wfs') {
+    console.log('Procurando a camada mais nova do SNV no GeoServer da INDE…');
     camada = await camadaMaisNova();
     snv = camada.split('snv_')[1].toLowerCase();
     console.log('Camada:', camada);
-    const idxPath = join(SAIDA, 'index.json');
-    if (existsSync(idxPath) && JSON.parse(readFileSync(idxPath, 'utf8')).snv === snv && process.env.FORCAR !== '1') {
-      console.log(`A base já está no SNV ${snv}. Nada a fazer.`); return;
-    }
+    if (jaTem(snv)) { console.log(`A base já está no SNV ${snv}. Nada a fazer.`); return; }
     feats = await baixarFeicoes(camada);
+  } else {
+    console.log('Procurando o shapefile mais novo do SNV na nuvem do DNIT…');
+    const nome = await zipMaisNovo();
+    snv = nome.replace(/\.zip$/i, '').toLowerCase(); camada = `${PASTA_SHP}/${nome}`;
+    console.log('Arquivo:', nome);
+    if (jaTem(snv)) { console.log(`A base já está no SNV ${snv}. Nada a fazer.`); return; }
+    mkdirSync(TMP, { recursive: true });
+    const zip = join(dirname(TMP), nome);
+    await baixarZip(nome, zip);
+    feats = shapefileParaFeicoes(zip);
+    rmSync(zip, { force: true });
   }
+  rmSync(TMP, { recursive: true, force: true });
   if (!feats.length) throw new Error('nenhum segmento recebido');
 
   const col = mapearColunas(feats[0].properties);
@@ -189,7 +313,7 @@ async function main() {
 
   for (const f of readdirSync(SAIDA)) if (/^BR-\d{3}-[A-Z]{2}\.json$/.test(f)) rmSync(join(SAIDA, f));
   const hoje = new Date().toISOString().slice(0, 10);
-  const indice = { snv, camada, atualizado: hoje, fonte: 'DNIT – GeoServer INDE', colunas: col, rodovias: [] };
+  const indice = { snv, camada, atualizado: hoje, fonte: process.env.FONTE === 'wfs' ? 'DNIT – GeoServer INDE' : 'DNIT – Acervo PNV e SNV', colunas: col, rodovias: [] };
   for (const chave of Object.keys(porRodovia).sort()) {
     const [br, uf] = chave.split('-');
     const r = montarRodovia(porRodovia[chave], br, uf, snv);
