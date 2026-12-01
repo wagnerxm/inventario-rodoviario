@@ -34,3 +34,10 @@ Para testar sem sair do lugar, abra com `?sim` no fim do endereço: o GPS é sim
 | `xlsx.js` | Gerador de .xlsx e .zip sem dependências |
 | `sw.js` | Cache para uso offline. **Mude `VERSAO` a cada atualização** |
 | `servidor.js` | Servidor local para testar no computador: `node servidor.js` |
+| `data/snv/` | Base do SNV do app: rodovias, segmentos (código, km, locais de início e fim) e eixo. **Gerada automaticamente**, não editar |
+| `scripts/atualizar-snv.mjs` | Gera `data/snv/` a partir do GeoServer público do DNIT (INDE) |
+| `.github/workflows/atualizar-snv.yml` | Roda o script todo dia 5 e quando acionado à mão em Actions → "Atualizar base do SNV" |
+
+## Base do SNV
+
+O cadastro do inventário escolhe UF e rodovia na base do SNV e baixa o eixo para o aparelho. Com ele, o km e o código SNV de cada registro saem do GPS, sem calibrar em marco, e o trecho e os códigos do cabeçalho vêm preenchidos. A base é do próprio app: não depende de outro sistema.

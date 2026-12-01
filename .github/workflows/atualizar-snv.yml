@@ -1,0 +1,48 @@
+name: Atualizar base do SNV
+
+# Baixa o SNV mais novo do GeoServer público do DNIT e grava em data/snv/.
+on:
+  schedule:
+    - cron: '0 9 5 * *'   # dia 5 de cada mês, 6h de Brasília
+  workflow_dispatch:
+    inputs:
+      forcar:
+        description: 'Refazer mesmo se a versão já estiver na base'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: atualizar-snv
+
+jobs:
+  snv:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Gerar a base do SNV
+        run: node scripts/atualizar-snv.mjs
+        env:
+          FORCAR: ${{ inputs.forcar && '1' || '' }}
+      - name: Gravar no repositório
+        id: gravar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/snv
+          if git diff --staged --quiet; then echo "mudou=nao" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git commit -m "Base do SNV $(node -p "require('./data/snv/index.json').snv")"
+          git push
+          echo "mudou=sim" >> "$GITHUB_OUTPUT"
+      # Envio feito pelo próprio GitHub Actions não dispara a publicação do site: pede a publicação aqui.
+      - name: Publicar o site
+        if: steps.gravar.outputs.mudou == 'sim'
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}

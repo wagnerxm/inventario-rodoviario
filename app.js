@@ -159,6 +159,94 @@ function calcular(f, d) {
   return ctx;
 }
 
+/* ================= base do SNV (própria do app) ================= */
+/* data/snv/ é gerado pelo scripts/atualizar-snv.mjs a partir do GeoServer público do DNIT (tarefa mensal no GitHub).
+   O eixo e os segmentos ficam guardados no inventário: o km e o código SNV de cada registro saem do GPS, mesmo sem sinal. */
+const BASE_SNV = 'data/snv/';
+const DIST_MAX_EIXO = 150; // m: mais longe que isso do eixo, o km do SNV não vale (usa a calibração, se houver)
+
+async function jsonCom(url, ms) {
+  const r = await fetch(url, { signal: AbortSignal.timeout(ms), cache: 'no-cache' });
+  if (!r.ok) { const e = new Error('HTTP ' + r.status); e.status = r.status; throw e; }
+  return r.json();
+}
+async function carregarCatalogo() {
+  const guardado = JSON.parse(localStorage.getItem('catalogo-snv') || 'null');
+  try {
+    const idx = await jsonCom(BASE_SNV + 'index.json', 20000);
+    const cat = {
+      rodovias: idx.rodovias.map(r => ({ br: r.br, uf: r.uf, km: r.km_max, kmMin: r.km_min, arquivo: r.arquivo })),
+      versoes: [{ id: idx.snv, label: `SNV ${idx.snv.toUpperCase()}` }],
+      atualizado: idx.atualizado, em: Date.now()
+    };
+    localStorage.setItem('catalogo-snv', JSON.stringify(cat));
+    return cat;
+  } catch (err) {
+    if (guardado) return { ...guardado, offline: true };
+    throw new Error(err.status === 404 ? 'a base do SNV ainda não foi gerada' : err.message);
+  }
+}
+const rotVer = id => S.cat?.versoes.find(v => v.id === id)?.label || `SNV ${String(id).toUpperCase()}`;
+async function baixarEixo(br, uf) {
+  const ent = S.cat?.rodovias.find(r => r.br === br && r.uf === uf);
+  if (!ent) throw new Error(`BR-${br}/${uf} não está na base do SNV`);
+  const d = await jsonCom(BASE_SNV + ent.arquivo, 60000);
+  const lat = [], lon = [], km = [];
+  const n = Math.min(d.eixo?.lat?.length || 0, d.eixo?.lon?.length || 0, d.eixo?.km?.length || 0);
+  for (let i = 0; i < n; i++) {
+    const a = +d.eixo.lat[i], o = +d.eixo.lon[i], k = +d.eixo.km[i];
+    if (isFinite(a) && isFinite(o) && isFinite(k) && Math.abs(a) <= 90 && Math.abs(o) <= 180) { lat.push(a); lon.push(o); km.push(k); }
+  }
+  if (lat.length < 2) throw new Error('o eixo veio sem pontos válidos');
+  return { br, uf, snv: d.snv, lat, lon, km, kmMin: d.km_min, kmMax: d.km_max, segmentos: d.segmentos || [], baixado: Date.now(), fonte: 'SNV/DNIT' };
+}
+/* segmento do SNV que contém o km (no limite entre dois, vale o que começa ali) */
+function segmentoNoKm(k, e = S.inv?.eixo) {
+  if (typeof k !== 'number' || !e?.segmentos?.length) return null;
+  return e.segmentos.find(s => k >= s.ki && k < s.kf) || e.segmentos.find(s => k >= s.ki && k <= s.kf) || null;
+}
+function segmentosNoTrecho(a, b, e) {
+  if (typeof a !== 'number' || typeof b !== 'number' || !e?.segmentos?.length) return [];
+  return e.segmentos.filter(s => s.kf > a && s.ki < b).sort((x, y) => x.ki - y.ki);
+}
+/* Projeta o ponto no eixo: km interpolado, distância ao eixo (m) e lado (E/D no sentido do km crescente). */
+function projetarNoEixo(p, e) {
+  const cos = Math.cos(p.lat * Math.PI / 180), M = 111320;
+  let best = null;
+  for (let i = 1; i < e.lat.length; i++) {
+    const k1 = e.km[i - 1], k2 = e.km[i];
+    if (Math.abs(k2 - k1) > 2) continue; // salto entre trechos do SNV: não é um segmento de verdade
+    const ax = (e.lon[i - 1] - p.lon) * cos * M, ay = (e.lat[i - 1] - p.lat) * M;
+    const dx = (e.lon[i] - p.lon) * cos * M - ax, dy = (e.lat[i] - p.lat) * M - ay;
+    const L2 = dx * dx + dy * dy;
+    const t = L2 > 0 ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / L2)) : 0;
+    const qx = ax + t * dx, qy = ay + t * dy, d2 = qx * qx + qy * qy;
+    if (!best || d2 < best.d2) {
+      const s = k2 >= k1 ? 1 : -1;
+      best = { d2, km: k1 + t * (k2 - k1), lado: (s * dx) * (-qy) - (s * dy) * (-qx) > 0 ? 'E' : 'D' };
+    }
+  }
+  return best && { km: best.km, dist: Math.sqrt(best.d2), lado: best.lado };
+}
+function pontoNoKm(e, k) {
+  for (let i = 1; i < e.km.length; i++) {
+    const a = e.km[i - 1], b = e.km[i];
+    if (Math.abs(b - a) > 2) continue;
+    if ((a <= k && k <= b) || (b <= k && k <= a)) {
+      const t = b === a ? 0 : (k - a) / (b - a);
+      return { lat: e.lat[i - 1] + t * (e.lat[i] - e.lat[i - 1]), lon: e.lon[i - 1] + t * (e.lon[i] - e.lon[i - 1]) };
+    }
+  }
+  return null;
+}
+function projAtual() {
+  if (!S.inv?.eixo || !S.gps || Date.now() - S.gps.ts > 15000) return null;
+  if (S.projTs !== S.gps.ts || S.projInv !== S.inv.id) {
+    S.proj = projetarNoEixo(S.gps, S.inv.eixo); S.projTs = S.gps.ts; S.projInv = S.inv.id;
+  }
+  return S.proj;
+}
+
 /* ================= GPS, odômetro e km estimado ================= */
 function iniciarGPS() {
   if (new URLSearchParams(location.search).has('sim')) return simularGPS();
@@ -169,9 +257,18 @@ function iniciarGPS() {
     { enableHighAccuracy: true, maximumAge: 2000, timeout: 20000 }
   );
 }
-function simularGPS() { // ?sim na URL: anda para o norte a ~60 km/h, para testes em mesa
-  let lat = -15.6, lon = -47.7;
-  setInterval(() => { lat += 0.00015; novaPosicao({ lat, lon, acc: 5, ts: Date.now() }); }, 1000);
+function simularGPS() { // ?sim na URL: anda a ~60 km/h (sobre o eixo do SNV, se o inventário tiver um), para testes em mesa
+  let lat = -15.6, lon = -47.7, simKm = null, simInv = null;
+  setInterval(() => {
+    const e = S.inv?.eixo;
+    if (e) {
+      if (simInv !== S.inv.id) { simInv = S.inv.id; simKm = Number(S.inv.cab.km_inicial) || e.kmMin; }
+      simKm += 0.0167;
+      const pt = pontoNoKm(e, simKm);
+      if (pt) return novaPosicao({ ...pt, lat: pt.lat + 0.00004, acc: 5, ts: Date.now() }); // ~4 m fora do eixo
+    }
+    lat += 0.00015; novaPosicao({ lat, lon, acc: 5, ts: Date.now() });
+  }, 1000);
 }
 function novaPosicao(p) {
   S.gps = p; S.gpsErro = null;
@@ -186,6 +283,8 @@ function novaPosicao(p) {
   atualizarBarra();
 }
 function kmEstimado() {
+  const p = projAtual();
+  if (p && p.dist <= DIST_MAX_EIXO) return Math.round(p.km * 10) / 10;
   const r = S.inv?.kmRef;
   if (!r) return null;
   return Math.round((r.km + r.dir * (S.odo - r.odo) / 1000) * 10) / 10;
@@ -211,15 +310,18 @@ function atualizarBarra() {
   }
   const k = $('#km-pill');
   if (k) {
-    const e = kmEstimado();
-    k.innerHTML = e == null ? 'Calibrar km' : `km ${fmtKm(e)} <small>${S.inv.kmRef.dir > 0 ? '▲' : '▼'}</small>`;
+    const p = projAtual(), e = kmEstimado();
+    if (p && p.dist <= DIST_MAX_EIXO) { k.innerHTML = `km ${fmtKm(e)} <small>SNV</small>`; k.className = 'pill km'; }
+    else if (e != null) { k.innerHTML = `km ${fmtKm(e)} <small>${S.inv.kmRef.dir > 0 ? '▲' : '▼'} calibrado</small>`; k.className = 'pill km'; }
+    else if (p) { k.innerHTML = `Fora do eixo · ${fmt(p.dist, 0)} m`; k.className = 'pill ruim'; }
+    else { k.innerHTML = S.inv?.eixo ? 'Aguardando GPS' : 'Calibrar km'; k.className = 'pill km'; }
   }
   document.querySelectorAll('[data-odo-ini]').forEach(el => { el.textContent = `${fmt(Math.max(0, S.odo - Number(el.dataset.odoIni)), 0)} m`; });
 }
 async function calibrar() {
   const e = kmEstimado(), dir = S.inv.kmRef?.dir ?? 1;
   const r = await modal(
-    `<h3>Calibrar km</h3><p class="dica">Pare num marco quilométrico e informe o km SNV. A partir daqui o app soma a distância medida pelo GPS. Recalibre a cada marco que puder.</p>
+    `<h3>Calibrar km</h3>${S.inv.eixo ? `<p class="dica">Este inventário tem o eixo do ${esc(rotVer(S.inv.eixo.snv))}: o km já sai do GPS. A calibração só é usada quando você estiver a mais de ${DIST_MAX_EIXO} m do eixo.</p>` : ''}<p class="dica">Pare num marco quilométrico e informe o km SNV. A partir daqui o app soma a distância medida pelo GPS. Recalibre a cada marco que puder.</p>
      <label class="lab" for="m-km">km atual</label><input id="m-km" name="km" type="text" inputmode="decimal" value="${esc(numTxt(e ?? ''))}">
      <label class="lab" for="m-dir" style="margin-top:12px">Sentido do deslocamento</label>
      <select id="m-dir" name="dir"><option value="1"${dir > 0 ? ' selected' : ''}>km crescente</option><option value="-1"${dir < 0 ? ' selected' : ''}>km decrescente</option></select>`,
@@ -418,10 +520,70 @@ function campoCab(x, c) {
   else inp = `<input id="cab-${x.id}" type="text" data-cab="${x.id}" value="${esc(c[x.id])}"${x.mascara ? ` placeholder="${esc(x.mascara)}"` : ''}>`;
   return `<div class="campo">${lab}${inp}${aj}</div>`;
 }
+function blocoSNV() {
+  const c = S.cabEdit.cab, cat = S.cat, e = S.cabEdit.eixo;
+  if (!cat) return `<section class="card"><h3>Rodovia na base do SNV</h3>${S.catErro
+    ? `<p class="dica">Não foi possível carregar a base do SNV (${esc(S.catErro)}). Preencha à mão abaixo ou tente de novo com sinal.</p><button class="btn" data-a="cat-recarregar">Tentar de novo</button>`
+    : '<p class="dica">Carregando as rodovias do SNV…</p>'}</section>`;
+  const ufs = [...new Set(cat.rodovias.map(r => r.uf))].sort();
+  const brs = cat.rodovias.filter(r => r.uf === c.rod_uf).sort((a, b) => a.br.localeCompare(b.br));
+  const ver = c.snv_id || cat.versoes[0]?.id;
+  const ok = e && e.br === c.rod_br && e.uf === c.rod_uf && e.snv === ver;
+  return `<section class="card"><h3>Rodovia na base do SNV</h3>
+    <p class="dica">Base do DNIT ${esc(rotVer(cat.versoes[0]?.id))}, atualizada em ${dataBR(cat.atualizado)}.${cat.offline ? ' Sem sinal: usando a lista guardada no aparelho.' : ''}</p>
+    <div class="duas">
+      <label class="campo"><span class="lab">UF</span><select data-snv="rod_uf"><option value=""></option>${ufs.map(u => `<option${u === c.rod_uf ? ' selected' : ''}>${u}</option>`).join('')}</select></label>
+      <label class="campo"><span class="lab">Rodovia</span><select data-snv="rod_br"${c.rod_uf ? '' : ' disabled'}><option value=""></option>${brs.map(r => `<option value="${r.br}"${r.br === c.rod_br ? ' selected' : ''}>BR-${r.br} · ${fmt(r.km, 1)} km</option>`).join('')}</select></label>
+    </div>
+    <label class="campo"><span class="lab">Versão do SNV</span><select data-snv="snv_id">${cat.versoes.map(v => `<option value="${v.id}"${v.id === ver ? ' selected' : ''}>${esc(v.label)}</option>`).join('')}</select></label>
+    ${ok
+      ? `<div class="okbox"><b>Eixo do SNV guardado no aparelho.</b> BR-${e.br}/${e.uf} · ${esc(rotVer(e.snv))} · km ${fmtKm(e.kmMin)} a ${fmtKm(e.kmMax)} · ${(e.segmentos || []).length} segmentos. O km e o código SNV de cada registro saem do GPS.</div><div id="segs-lista">${listaSegmentos(c, e)}</div>`
+      : `<button class="btn prim grande" data-a="baixar-eixo"${c.rod_br ? '' : ' disabled'}>Baixar eixo do SNV</button><p class="dica">Preenche rodovia, versão, trecho e códigos SNV abaixo e guarda o eixo no aparelho, para o km sair direto do GPS mesmo sem sinal.</p>`}
+  </section>`;
+}
+function listaSegmentos(c, e) {
+  const segs = segmentosNoTrecho(c.km_inicial, c.km_final, e);
+  if (!segs.length) return '<p class="dica">Informe o km inicial e o final do segmento abaixo para ver os segmentos do SNV.</p>';
+  return `<details class="segs"><summary>${segs.length} segmento(s) do SNV no trecho km ${fmtKm(c.km_inicial)} a ${fmtKm(c.km_final)}</summary><table class="tab"><tbody>${segs.map(s =>
+    `<tr><td><b>${esc(s.c || '—')}</b><br><small class="mut">${esc(s.i || '')}${s.f ? ' – ' + esc(s.f) : ''}</small></td><td class="n">${fmtKm(s.ki)} a ${fmtKm(s.kf)}</td></tr>`).join('')}</tbody></table></details>`;
+}
+/* Com o eixo e o km do segmento, preenche códigos SNV e trecho a partir da base (só o que ainda não foi editado à mão). */
+function preencherDoSNV(c, e) {
+  const segs = segmentosNoTrecho(c.km_inicial, c.km_final, e);
+  if (!segs.length) return;
+  const codigos = segs.map(s => s.c).filter(Boolean);
+  if (codigos.length && (!c.snv_codigos?.length || c._auto_codigos)) { c.snv_codigos = codigos; c._auto_codigos = true; }
+  const ini = segs[0].i, fim = segs[segs.length - 1].f;
+  if (ini && fim && (vazio(c.trecho) || c._auto_trecho)) { c.trecho = `${ini} – ${fim}`; c._auto_trecho = true; }
+}
+async function abrirCab(inv) {
+  const cab = inv ? structuredClone(inv.cab) : { data: hoje() };
+  if (inv?.eixo && !cab.rod_br) { cab.rod_br = inv.eixo.br; cab.rod_uf = inv.eixo.uf; cab.snv_id = inv.eixo.snv; }
+  S.cabEdit = { inv, cab, eixo: inv?.eixo || null };
+  S.view = 'cab'; render();
+  if (!S.cat) {
+    S.catErro = null;
+    try { S.cat = await carregarCatalogo(); } catch (err) { S.catErro = err.message; }
+    if (S.view === 'cab') render();
+  }
+}
+async function acaoBaixarEixo(b) {
+  const c = S.cabEdit.cab;
+  b.disabled = true; b.textContent = 'Baixando eixo…';
+  try {
+    const e = await baixarEixo(c.rod_br, c.rod_uf);
+    S.cabEdit.eixo = e; c.snv_id = e.snv;
+    c.rodovia = `BR-${c.rod_br}/${c.rod_uf}`;
+    c.snv_versao = e.snv.toUpperCase();
+    if (vazio(c.sre_uf)) c.sre_uf = `SRE/${c.rod_uf}`;
+    preencherDoSNV(c, e);
+    render(); toast(`Eixo baixado: ${e.lat.length.toLocaleString('pt-BR')} pontos`);
+  } catch (err) { render(); avisar('Não foi possível baixar o eixo: ' + esc(err.message)); }
+}
 function telaCab() {
   const c = S.cabEdit.cab, inv = S.cabEdit.inv;
   return `${topo(`<b>${inv ? 'Editar' : 'Novo'} inventário</b><small>Cabeçalho do Anexo II e do resumo</small>`, inv ? 'abrir-atual' : 'home')}
-  <main class="pad form"><section class="card">
+  <main class="pad form">${blocoSNV()}<section class="card"><h3>Cabeçalho</h3>
     ${S.spec.cabecalho.campos.filter(x => x.tipo !== 'referencia').map(x => campoCab(x, c)).join('')}
     <label class="chk"><input type="checkbox" data-cab="pato_grupo_ii"${c.pato_grupo_ii ? ' checked' : ''}> O PATO tem o Grupo II (pista e acostamento por desempenho)</label>
     ${inv?.edicao_anterior ? `<label class="chk"><input type="checkbox" data-cab="declaracao_fiscal"${c.declaracao_fiscal ? ' checked' : ''}> O fiscal declarou que nada mudou desde a edição anterior (art. 87, §1º)</label>` : ''}
@@ -644,16 +806,23 @@ function atualizarVivos() {
 }
 
 /* ================= ações de registro ================= */
+/* Código SNV do registro sai do segmento que contém o km (enquanto não for editado à mão). */
+function snvDoKm(d, k) {
+  const s = segmentoNoKm(k);
+  if (s?.c && (vazio(d.snv) || d._snv_auto)) { d.snv = s.c; d._snv_auto = true; }
+}
 function novoRegistro(fid) {
   const f = S.fichaPorId[fid], L = f.localizacao;
   const pref = JSON.parse(localStorage.getItem('pref:' + S.inv.id) || '{}');
   const d = { fotos: [] };
-  if (L.snv) d.snv = pref.snv || (S.inv.cab.snv_codigos || [])[0] || '';
+  // com a base do SNV, o código sai do km (snvDoKm); sem ela, repete o último usado
+  if (L.snv) { d.snv = S.inv.eixo?.segmentos?.length ? '' : pref.snv || (S.inv.cab.snv_codigos || [])[0] || ''; d._snv_auto = true; }
   if (L.tipo_pista) d.tipo_pista = pref.tipo_pista || 'PS';
   if (L.lado) d.lado = pref.lado || '';
   if (L.modo === 'pontual') {
     const k = kmEstimado(); d.km = k ?? '';
     if (S.gps && Date.now() - S.gps.ts < 15000) d.coord = { ...S.gps };
+    snvDoKm(d, k);
   }
   f.campos.forEach(c => { if (c.tipo === 'subtabela') d[c.id] = Array.from({ length: c.min_linhas || 0 }, () => ({})); });
   S.form = { reg: { id: uid(), inv: S.inv.id, ficha: fid, dados: d, status: 'novo', criado: Date.now(), revisto: true }, novo: true, sujo: false, novas: [] };
@@ -682,6 +851,7 @@ async function iniciarAqui() {
   const reg = S.form.reg, d = reg.dados, k = kmEstimado();
   if (k != null) d.km_inicial = k;
   if (S.gps && Date.now() - S.gps.ts < 15000) d.coord_inicial = { ...S.gps };
+  snvDoKm(d, k);
   reg.odoIni = S.odo; reg.encerrado = false;
   await salvar(false); render();
   toast(k == null ? 'Iniciado. Digite o km inicial (km não calibrado).' : 'Trecho iniciado. Pode voltar e seguir.');
@@ -722,16 +892,23 @@ async function salvarCab() {
   if (falta.length) return avisar('Preencha: ' + falta.map(esc).join(', ') + '.');
   if (typeof c.km_inicial !== 'number' || typeof c.km_final !== 'number' || c.km_final <= c.km_inicial)
     return avisar('O km final do segmento precisa ser maior que o inicial.');
+  const e = S.cabEdit.eixo;
+  if (e && (e.br !== c.rod_br || e.uf !== c.rod_uf || e.snv !== (c.snv_id || e.snv)))
+    return avisar('A rodovia ou a versão do SNV mudou depois do download. Baixe o eixo de novo.');
+  if (e && (c.km_inicial < e.kmMin - 0.05 || c.km_final > e.kmMax + 0.05))
+    return avisar(`O segmento precisa estar dentro da BR-${e.br}/${e.uf} no ${esc(rotVer(e.snv))}: km ${fmtKm(e.kmMin)} a ${fmtKm(e.kmMax)}.`);
+  if (!e && !await confirmar('Sem o eixo do SNV, o km de cada registro vai depender da calibração em marcos. Salvar assim mesmo?', 'Salvar sem eixo')) return;
   c.extensao_km = arred(c.km_final - c.km_inicial, 1);
   let inv = S.cabEdit.inv;
   if (inv) inv.cab = c; else inv = { id: uid(), cab: c, criado: Date.now(), edicao_anterior: null, kmRef: null };
+  inv.eixo = e || inv.eixo || null;
   await DB.put('inventarios', inv);
   S.tab = 'registrar';
   await abrirInv(inv.id); toast('Inventário salvo');
 }
 async function novaEdicao() {
   if (!await confirmar('Criar uma nova edição a partir desta? Todos os registros são copiados como "não revistos". Cada um precisa ser conferido antes da exportação (art. 87).', 'Criar edição')) return;
-  const inv = { id: uid(), cab: { ...structuredClone(S.inv.cab), data: hoje(), declaracao_fiscal: false }, criado: Date.now(), edicao_anterior: S.inv.id, kmRef: null };
+  const inv = { id: uid(), cab: { ...structuredClone(S.inv.cab), data: hoje(), declaracao_fiscal: false }, criado: Date.now(), edicao_anterior: S.inv.id, kmRef: null, eixo: S.inv.eixo || null };
   await DB.put('inventarios', inv);
   for (const r of S.regs) {
     if (statusDe(r) === 'aberto') continue;
@@ -892,14 +1069,29 @@ function alvoDe(el) {
   return el.dataset.sub ? d[el.dataset.sub][Number(el.dataset.row)] : d;
 }
 function atribuir(el) {
-  alvoDe(el)[el.dataset.f] = el.dataset.num ? parseNum(el.value) : el.value;
+  const alvo = alvoDe(el), f = el.dataset.f;
+  alvo[f] = el.dataset.num ? parseNum(el.value) : el.value;
   S.form.sujo = true;
+  if (f === 'snv') alvo._snv_auto = false;
+  if ((f === 'km' || f === 'km_inicial') && !el.dataset.sub) { // km digitado: o código SNV acompanha
+    snvDoKm(alvo, alvo[f]);
+    const s = $('input[data-f=snv]'); if (s && alvo._snv_auto) s.value = alvo.snv;
+  }
 }
 function atribuirCab(el) {
   const c = S.cabEdit.cab, id = el.dataset.cab;
   c[id] = el.type === 'checkbox' ? el.checked : el.dataset.num ? parseNum(el.value) : el.dataset.lista ? el.value.split(',').map(s => s.trim()).filter(Boolean) : el.value;
+  if (id === 'trecho') c._auto_trecho = false;
+  if (id === 'snv_codigos') c._auto_codigos = false;
   const x = $('#cab-ext');
   if (x) x.textContent = `${fmt(typeof c.km_final === 'number' && typeof c.km_inicial === 'number' ? c.km_final - c.km_inicial : NaN, 1)} km`;
+  const e = S.cabEdit.eixo;
+  if (e && (id === 'km_inicial' || id === 'km_final')) { // códigos e trecho acompanham o km digitado
+    preencherDoSNV(c, e);
+    const t = $('[data-cab=trecho]'); if (t && c._auto_trecho) t.value = c.trecho;
+    const s = $('[data-cab=snv_codigos]'); if (s && c._auto_codigos) s.value = c.snv_codigos.join(', ');
+    const l = $('#segs-lista'); if (l) l.innerHTML = listaSegmentos(c, e);
+  }
 }
 
 document.addEventListener('click', async e => {
@@ -909,10 +1101,12 @@ document.addEventListener('click', async e => {
   try {
     switch (a) {
       case 'home': return irHome();
-      case 'novo-inv': S.cabEdit = { inv: null, cab: { data: hoje() } }; S.view = 'cab'; return render();
+      case 'novo-inv': return abrirCab(null);
+      case 'baixar-eixo': return acaoBaixarEixo(b);
+      case 'cat-recarregar': S.cat = null; return abrirCab(S.cabEdit.inv);
       case 'abrir-inv': S.tab = 'registrar'; S.filtro = ''; return abrirInv(id);
       case 'abrir-atual': S.view = 'inv'; return render();
-      case 'editar-cab': S.cabEdit = { inv: S.inv, cab: structuredClone(S.inv.cab) }; S.view = 'cab'; return render();
+      case 'editar-cab': return abrirCab(S.inv);
       case 'salvar-cab': return salvarCab();
       case 'aba': S.tab = b.dataset.v; render(); return window.scrollTo(0, 0);
       case 'calibrar': return calibrar();
@@ -938,7 +1132,7 @@ document.addEventListener('click', async e => {
       case 'regravar': {
         if (!S.gps || Date.now() - S.gps.ts > 15000) return avisar('Sem posição de GPS no momento.');
         const d = S.form.reg.dados; d.coord = { ...S.gps };
-        const k = kmEstimado(); if (k != null) d.km = k;
+        const k = kmEstimado(); if (k != null) { d.km = k; snvDoKm(d, k); }
         S.form.sujo = true; return render();
       }
       case 'salvar': return salvar();
@@ -980,6 +1174,11 @@ document.addEventListener('change', async e => {
       return;
     }
     if (el.dataset.ch === 'filtro') { S.filtro = el.value; return render(); }
+    if (el.dataset.snv) {
+      const c = S.cabEdit.cab; c[el.dataset.snv] = el.value;
+      if (el.dataset.snv === 'rod_uf') c.rod_br = '';
+      return render();
+    }
     if (el.tagName === 'SELECT' && el.dataset.f) { atribuir(el); return render(); }
   } catch (err) { console.error(err); avisar('Erro: ' + esc(err.message)); }
 });
