@@ -582,11 +582,73 @@ async function acaoBaixarEixo(b) {
     render(); toast(`Eixo baixado: ${e.lat.length.toLocaleString('pt-BR')} pontos`);
   } catch (err) { render(); avisar('Não foi possível baixar o eixo: ' + esc(err.message)); }
 }
+/* ================= contrato no SIAC (servidor próprio) ================= */
+/* O app não fala com o SIAC: pede ao servidor próprio, que guarda o acesso ao SIAC e devolve
+   { resultado: { contrato, empresa, rodovia, extensao, valor_total, itens[] } }. */
+const SIAC_PADRAO = ''; // endereço do servidor próprio, ex.: https://siac.seudominio.com.br/api
+const UFS = 'AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO'.split(' ');
+const siacApi = () => (localStorage.getItem('siac-api') || SIAC_PADRAO).trim().replace(/\/+$/, '');
+function numContrato(t) { // mesmo formato do SIAC: "14 00123/2024"
+  const e = String(t || '').trim();
+  if (/^\d{2}\s+\d{5}\/\d{4}$/.test(e)) return e;
+  if (/^\d{5}\/\d{4}$/.test(e)) return `14 ${e}`;
+  const m = e.match(/^(\d{1,5})\/(\d{4})$/);
+  return m ? `14 ${m[1].padStart(5, '0')}/${m[2]}` : e;
+}
+function blocoSIAC() {
+  const c = S.cabEdit.cab, s = c.siac, api = siacApi(), uf = c.siac_uf || c.rod_uf || '';
+  return `<section class="card"><h3>Contrato no SIAC</h3>
+    <div class="duas">
+      <label class="campo"><span class="lab">Número do contrato</span><input type="text" data-cab="contrato" value="${esc(c.contrato)}" placeholder="14 00123/2024"></label>
+      <label class="campo"><span class="lab">SRE fiscalizadora</span><select data-cab="siac_uf"><option value=""></option>${UFS.map(u => `<option${u === uf ? ' selected' : ''}>${u}</option>`).join('')}</select></label>
+    </div>
+    <button class="btn prim grande" data-a="buscar-siac"${api ? '' : ' disabled'}>Buscar no SIAC</button>
+    ${s ? `<div class="okbox"><b>${esc(s.contrato)}</b> · ${esc(s.empresa || '')}${s.rodovia ? ' · ' + esc(s.rodovia) : ''}${s.extensao ? ' · ' + esc(s.extensao) : ''}<br><small>${s.itens} item(ns) de serviço · consultado em ${new Date(s.em).toLocaleString('pt-BR')}</small></div>` : ''}
+    <details class="segs"><summary>Servidor do SIAC${api ? '' : ' (não configurado)'}</summary>
+      <label class="campo"><span class="lab">Endereço</span><input type="url" data-siac-api value="${esc(api)}" placeholder="https://…/api"></label>
+      <p class="dica">O login do SIAC fica só no servidor. O app envia apenas o número do contrato e a UF.</p>
+    </details>
+  </section>`;
+}
+async function acaoBuscarSIAC(b) {
+  const c = S.cabEdit.cab, api = siacApi();
+  const numero = numContrato(c.contrato), uf = c.siac_uf || c.rod_uf;
+  if (!api) return avisar('Informe o endereço do servidor do SIAC.');
+  if (!numero) return avisar('Informe o número do contrato.');
+  if (!uf) return avisar('Escolha a SRE fiscalizadora.');
+  b.disabled = true; b.textContent = 'Consultando o SIAC… pode levar até 2 minutos';
+  try {
+    const r = await fetch(api + '/siac/contrato-completo', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ numero_contrato: numero, fiscalizadora: uf }), signal: AbortSignal.timeout(150000)
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || 'HTTP ' + r.status);
+    const x = j.resultado;
+    if (!x) throw new Error('O servidor não devolveu os dados do contrato.');
+    c.contrato = x.contrato || numero; c.siac_uf = uf;
+    c.siac = { contrato: c.contrato, empresa: x.empresa || '', rodovia: x.rodovia || '', extensao: x.extensao || '', valor_total: x.valor_total || 0, itens: (x.itens || []).length, em: Date.now() };
+    if (x.empresa) c.empresa = x.empresa;
+    if (vazio(c.sre_uf)) c.sre_uf = `SRE/${uf}`;
+    // Rodovia do contrato: escolhe UF e BR na base do SNV, se ainda não houver eixo
+    const br = (x.rodovia || '').match(/BR[\s-]*(\d{3})/i)?.[1];
+    const rodUf = (x.rodovia || '').match(/\/\s*([A-Z]{2})\b/)?.[1] || uf;
+    let msg = 'Contrato encontrado no SIAC';
+    if (br && !S.cabEdit.eixo && S.cat?.rodovias.some(r => r.br === br && r.uf === rodUf)) {
+      c.rod_uf = rodUf; c.rod_br = br; msg += `. BR-${br}/${rodUf} selecionada: baixe o eixo do SNV`;
+    }
+    render(); toast(msg);
+  } catch (err) {
+    render();
+    avisar(err.name === 'TimeoutError' ? 'O SIAC demorou mais de 2 minutos. Tente de novo.' : 'Não foi possível consultar o SIAC: ' + esc(err.message));
+  }
+}
+
 function telaCab() {
   const c = S.cabEdit.cab, inv = S.cabEdit.inv;
   return `${topo(`<b>${inv ? 'Editar' : 'Novo'} inventário</b><small>Cabeçalho do Anexo II e do resumo</small>`, inv ? 'abrir-atual' : 'home')}
-  <main class="pad form">${blocoSNV()}<section class="card"><h3>Cabeçalho</h3>
-    ${S.spec.cabecalho.campos.filter(x => x.tipo !== 'referencia').map(x => campoCab(x, c)).join('')}
+  <main class="pad form">${blocoSIAC()}${blocoSNV()}<section class="card"><h3>Cabeçalho</h3>
+    ${S.spec.cabecalho.campos.filter(x => x.tipo !== 'referencia' && x.id !== 'contrato').map(x => campoCab(x, c)).join('')}
     <label class="chk"><input type="checkbox" data-cab="pato_grupo_ii"${c.pato_grupo_ii ? ' checked' : ''}> O PATO tem o Grupo II (pista e acostamento por desempenho)</label>
     ${inv?.edicao_anterior ? `<label class="chk"><input type="checkbox" data-cab="declaracao_fiscal"${c.declaracao_fiscal ? ' checked' : ''}> O fiscal declarou que nada mudou desde a edição anterior (art. 87, §1º)</label>` : ''}
   </section></main>
@@ -1107,6 +1169,7 @@ document.addEventListener('click', async e => {
       case 'home': return irHome();
       case 'novo-inv': return abrirCab(null);
       case 'baixar-eixo': return acaoBaixarEixo(b);
+      case 'buscar-siac': return acaoBuscarSIAC(b);
       case 'cat-recarregar': S.cat = null; return abrirCab(S.cabEdit.inv);
       case 'abrir-inv': S.tab = 'registrar'; S.filtro = ''; return abrirInv(id);
       case 'abrir-atual': S.view = 'inv'; return render();
@@ -1178,6 +1241,12 @@ document.addEventListener('change', async e => {
       return;
     }
     if (el.dataset.ch === 'filtro') { S.filtro = el.value; return render(); }
+    if (el.hasAttribute('data-siac-api')) {
+      const v = el.value.trim();
+      if (v && !/^https:\/\/|^http:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/.test(v)) { el.value = siacApi(); return avisar('Use um endereço https://.'); }
+      if (v) localStorage.setItem('siac-api', v); else localStorage.removeItem('siac-api');
+      return render();
+    }
     if (el.dataset.snv) {
       const c = S.cabEdit.cab; c[el.dataset.snv] = el.value;
       if (el.dataset.snv === 'rod_uf') c.rod_br = '';

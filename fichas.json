@@ -192,6 +192,8 @@
   "cabecalho": {
     "$comentario": "Uma vez por inventário. Impresso no Anexo II e no resumo (folha 16 do Anexo III).",
     "campos": [
+      {"id": "contrato", "rotulo": "Contrato", "tipo": "texto", "origem": "siac", "ajuda": "Número no SIAC, ex.: 14 00123/2024"},
+      {"id": "empresa", "rotulo": "Empresa contratada", "tipo": "texto", "origem": "siac"},
       {"id": "sre_uf", "rotulo": "Superintendência Regional (UF)", "tipo": "texto", "obrigatorio": true},
       {"id": "rodovia", "rotulo": "Rodovia", "tipo": "texto", "mascara": "BR-000/UF", "obrigatorio": true},
       {"id": "trecho", "rotulo": "Trecho", "tipo": "texto", "ajuda": "Local de início – local de fim", "obrigatorio": true},

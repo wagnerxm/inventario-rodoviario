@@ -1,0 +1,17 @@
+[Unit]
+Description=Inventario Rodoviario - consulta ao SIAC
+After=network-online.target
+
+[Service]
+WorkingDirectory=/opt/inventario-siac
+EnvironmentFile=/etc/inventario-siac.env
+ExecStart=/usr/bin/node /opt/inventario-siac/servidor.mjs
+Restart=on-failure
+User=inventario
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/inventario-siac/cache
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
